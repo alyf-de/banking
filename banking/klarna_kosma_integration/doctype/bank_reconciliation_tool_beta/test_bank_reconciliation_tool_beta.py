@@ -2326,7 +2326,7 @@ class TestBankReconciliationToolBeta(AccountsTestMixin, IntegrationTestCase):
 		SI: 101.46 + 18 % tax = 119.72 with 2 % early payment discount of 2.39
 		BT: deposit of 112.33 with an included fee of 5, before the discount date
 		The rounded income and tax loss (2.03 + 0.37) exceed the discount of 2.39 by a cent.
-		ERPNext books this difference on the round off account, so the total stays 2.39.
+		ERPNext 16.62.0+ books this difference on the round off account, so the total stays 2.39.
 		"""
 		frappe.db.set_single_value("Banking Settings", "enable_automatic_journal_entries_for_bank_fees", 1)
 		frappe.db.set_single_value("Accounts Settings", "book_tax_discount_loss", 1)
@@ -2351,10 +2351,12 @@ class TestBankReconciliationToolBeta(AccountsTestMixin, IntegrationTestCase):
 
 		je = frappe.get_doc("Journal Entry", bt.payment_entries[0].payment_entry)
 		accounts = {row.account: row for row in je.accounts}
+		# ERPNext before 16.62.0 books no round off row. We correct the first deduction row instead.
 		discount_accounts = ("Write Off - _TC", "_Test Account Service Tax - _TC", "Round Off - _TC")
 		discount = sum(
 			accounts[account].debit_in_account_currency - accounts[account].credit_in_account_currency
 			for account in discount_accounts
+			if account in accounts
 		)
 		self.assertAlmostEqual(discount, 2.39)
 
