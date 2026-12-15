@@ -9,7 +9,7 @@ roles:
 You can import your **Bank Transactions** from [PayPal](https://www.paypal.com/) and reconcile them using our **Bank Reconciliation Tool Beta**.
 
 1. For each currency of your PayPal account, create an **Account** and a **Bank Account** in ERPNext. Make sure that the **Account** uses the same currency and the **Bank Account** has _Is Company Account_ enabled.
-2. In PayPal, open the activity report download ("Activity download"), select an appropriate timespan and download the transactions as a CSV file.
+2. In PayPal, go to https://www.paypal.com/reports/dlog ("Activity report"). Select an appropriate timespan and the format "CSV", then request the report. PayPal prepares the report and sends you an email when it is ready. Then download the CSV file.
 3. In ERPNext, open **Bank Reconciliation Tool Beta** and select the appropriate **Bank Account**.
 4. Open the top right "..." menu and select "Upload PayPal CSV".
 5. Select the CSV file and click "Upload".
