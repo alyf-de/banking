@@ -63,6 +63,10 @@ def import_paypal_csv(file_bytes: bytes, bank_account: str):
 def create_paypal_bank_transaction(bank_account: str, row: dict):
 	net_amount = abs(parse_amount(row["Net"]))
 	is_credit = row["Balance Impact"] == "Credit"
+	# A negative fee is charged by PayPal. A positive fee is returned by PayPal (e.g. on a refund)
+	# and is already part of the net amount, so it is not a bank fee.
+	fee = parse_amount(row["Fee"])
+	included_fee = -fee if fee < 0 else 0
 
 	bank_transaction = frappe.new_doc("Bank Transaction")
 	bank_transaction.bank_account = bank_account
@@ -70,7 +74,7 @@ def create_paypal_bank_transaction(bank_account: str, row: dict):
 	bank_transaction.currency = row["Currency"]
 	bank_transaction.deposit = net_amount if is_credit else 0
 	bank_transaction.withdrawal = 0 if is_credit else net_amount
-	bank_transaction.included_fee = abs(parse_amount(row["Fee"]))
+	bank_transaction.included_fee = included_fee
 	bank_transaction.description = row["Note"]
 	bank_transaction.bank_party_name = row["Name"]
 	bank_transaction.transaction_id = row["Transaction ID"]
