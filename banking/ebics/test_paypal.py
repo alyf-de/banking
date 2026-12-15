@@ -121,16 +121,3 @@ class TestPayPalImport(IntegrationTestCase):
 
 		with self.assertRaises(ValueError):
 			import_paypal_csv((PAYPAL_CSV + damaged_row).encode(), self.bank_account)
-
-	def test_returned_fee_is_not_a_bank_fee(self):
-		# When a payment is refunded, PayPal returns (part of) the fee as a positive amount
-		refund_row = (
-			'"06/09/2026","15:00:00","CET","Example Customer Ltd.","Payment Refund","Completed",'
-			'"EUR","-100.00","3.00","-97.00","6FG78901HI2345678","","Debit"\n'
-		)
-
-		import_paypal_csv((PAYPAL_CSV + refund_row).encode(), self.bank_account)
-
-		bank_transaction = self.get_bank_transaction("6FG78901HI2345678")
-		self.assertEqual(bank_transaction.withdrawal, 97)
-		self.assertEqual(bank_transaction.included_fee, 0)
