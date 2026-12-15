@@ -8,7 +8,6 @@ from datetime import datetime
 
 import frappe
 from frappe import _
-from frappe.utils import flt
 
 
 @frappe.whitelist(methods=["POST"])
@@ -81,4 +80,4 @@ def create_paypal_bank_transaction(bank_account: str, row: dict):
 
 def parse_amount(value: str) -> float:
 	"""Parse an amount like "1,659.97" or "-91.32"."""
-	return flt(value.replace(",", ""))
+	return float(value.replace(",", ""))

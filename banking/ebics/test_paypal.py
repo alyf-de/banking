@@ -108,3 +108,12 @@ class TestPayPalImport(IntegrationTestCase):
 			)
 		)
 		self.assertEqual(self.count_bank_transactions(), 2)
+
+	def test_invalid_amount_is_rejected(self):
+		damaged_row = (
+			'"05/09/2026","14:00:00","CET","Example Customer Ltd.","Express Checkout Payment","Completed",'
+			'"EUR","100.00","N/A","97.00","5EF67890GH1234567","","Credit"\n'
+		)
+
+		with self.assertRaises(ValueError):
+			import_paypal_csv((PAYPAL_CSV + damaged_row).encode(), self.bank_account)
