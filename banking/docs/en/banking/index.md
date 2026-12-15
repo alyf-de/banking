@@ -14,6 +14,7 @@ ALYF Banking imports bank statements into ERPNext as **Bank Transactions** and h
 - Sync statements automatically via [EBICS](ebics-integration.md) (Austria, France, Germany, Switzerland)
 - Upload [CAMT](camt-file-upload.md) or [MT940](mt940-file-upload.md) files by hand
 - Import [Wise](wise-integration.md) balance statements as CAMT files
+- Upload [PayPal](paypal-integration.md) activity reports as CSV files
 
 ## Reconcile transactions
 
