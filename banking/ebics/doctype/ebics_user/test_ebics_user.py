@@ -382,14 +382,15 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 
 	def test_suspend_access_removes_only_the_ini_letter(self):
 		self.user.attach_ini_letter(make_pdf())
+		self.user.attach_ini_letter(make_pdf(width=200))  # Same name, so Frappe adds a suffix
 		other_file = frappe.get_doc(
 			{
 				"doctype": "File",
-				"file_name": "contract.txt",
+				"file_name": f"ini_letter_{self.user.name}_signed.txt",
 				"attached_to_doctype": "EBICS User",
 				"attached_to_name": self.user.name,
 				"is_private": 1,
-				"content": "contract",
+				"content": "signed",
 			}
 		).insert()
 
@@ -437,9 +438,9 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 		self.assertRaises(error, self.call, download_bank_keys)
 
 
-def make_pdf() -> bytes:
+def make_pdf(width: int = 100) -> bytes:
 	writer = PdfWriter()
-	writer.add_blank_page(width=100, height=100)
+	writer.add_blank_page(width=width, height=100)
 	pdf = BytesIO()
 	writer.write(pdf)
 	return pdf.getvalue()

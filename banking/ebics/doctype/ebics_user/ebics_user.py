@@ -1,6 +1,7 @@
 # Copyright (c) 2024, ALYF GmbH and contributors
 # For license information, please see license.txt
 import json
+import re
 from contextlib import contextmanager
 
 import frappe
@@ -213,17 +214,16 @@ class EBICSUser(Document):
 
 	def reset_initialization(self):
 		"""Discard the keys, their passphrase and INI letter, so that the user can be initialized again."""
-		ini_letters = frappe.get_all(
+		# Frappe adds a suffix of six characters if the file name is already in use.
+		ini_letter_name = re.compile(rf"ini_letter_{re.escape(self.name)}([0-9a-f]{{6}})?\.pdf")
+		attachments = frappe.get_all(
 			"File",
-			filters={
-				"attached_to_doctype": self.doctype,
-				"attached_to_name": self.name,
-				"file_name": ("like", "ini_letter_%"),
-			},
-			pluck="name",
+			filters={"attached_to_doctype": self.doctype, "attached_to_name": self.name},
+			fields=["name", "file_name"],
 		)
-		for ini_letter in ini_letters:
-			frappe.delete_doc("File", ini_letter, ignore_permissions=True)
+		for attachment in attachments:
+			if ini_letter_name.fullmatch(attachment.file_name):
+				frappe.delete_doc("File", attachment.name, ignore_permissions=True)
 
 		remove_encrypted_password(self.doctype, self.name, "passphrase")
 		self.db_set(
