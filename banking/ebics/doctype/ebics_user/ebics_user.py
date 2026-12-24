@@ -442,7 +442,7 @@ def explain_ebics_errors(user: EBICSUser):
 				"The bank does not know this EBICS User. Please check the Partner ID and the User ID."
 			),
 			EbicsTechnicalError.EBICS_INVALID_USER_STATE: _(
-				"The bank has not activated this EBICS User yet. Please wait until your bank has processed the INI letter."
+				"The bank does not accept this order in the current state of the EBICS User. If you sent the INI letter recently, please wait until your bank has processed it. Otherwise, ask your bank about the state of this user."
 			),
 			EbicsTechnicalError.EBICS_INVALID_HOST_ID: _(
 				"The bank does not know this EBICS Host ID. Please check the EBICS Host ID of bank {0}."
