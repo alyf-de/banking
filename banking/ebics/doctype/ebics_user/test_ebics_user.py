@@ -380,6 +380,28 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 		self.manager.create_user_keys.assert_called_once()
 		self.manager.send_signature_key.assert_called_once()
 
+	def test_suspend_access_removes_only_the_ini_letter(self):
+		self.user.attach_ini_letter(make_pdf())
+		other_file = frappe.get_doc(
+			{
+				"doctype": "File",
+				"file_name": "contract.txt",
+				"attached_to_doctype": "EBICS User",
+				"attached_to_name": self.user.name,
+				"is_private": 1,
+				"content": "contract",
+			}
+		).insert()
+
+		self.suspend_access()
+
+		attachments = frappe.get_all(
+			"File",
+			filters={"attached_to_doctype": "EBICS User", "attached_to_name": self.user.name},
+			pluck="name",
+		)
+		self.assertEqual(attachments, [other_file.name])
+
 	def test_failed_suspension_keeps_keys(self):
 		self.manager.suspend_access.side_effect = ConnectionError("SPR failed")
 		self.assertRaises(ConnectionError, self.suspend_access)

@@ -212,7 +212,19 @@ class EBICSUser(Document):
 		return json.loads(self.keyring) if self.keyring else {}
 
 	def reset_initialization(self):
-		"""Discard the keys and their passphrase, so that the user can be initialized with new ones."""
+		"""Discard the keys, their passphrase and INI letter, so that the user can be initialized again."""
+		ini_letters = frappe.get_all(
+			"File",
+			filters={
+				"attached_to_doctype": self.doctype,
+				"attached_to_name": self.name,
+				"file_name": ("like", "ini_letter_%"),
+			},
+			pluck="name",
+		)
+		for ini_letter in ini_letters:
+			frappe.delete_doc("File", ini_letter, ignore_permissions=True)
+
 		remove_encrypted_password(self.doctype, self.name, "passphrase")
 		self.db_set(
 			{
