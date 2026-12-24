@@ -6,6 +6,7 @@ from io import BytesIO
 from unittest.mock import MagicMock, patch
 
 import frappe
+from cryptography.fernet import Fernet
 from frappe.model.delete_doc import check_if_doc_is_linked
 from frappe.tests import IntegrationTestCase
 from frappe.utils.file_lock import LockTimeoutError
@@ -350,9 +351,20 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 		self.manager.create_user_keys.assert_not_called()
 		self.manager.send_signature_key.assert_not_called()
 
-	def suspend_access(self):
-		self.user.db_set({"initialized": 1, "ini_sent": 1, "bank_keys_activated": 1, "keyring": KEYRING})
+	def set_up_active_user(self):
+		self.user.db_set(
+			{
+				"initialized": 1,
+				"ini_sent": 1,
+				"bank_keys_activated": 1,
+				"keyring": KEYRING,
+				"passphrase": "******",
+			}
+		)
 		set_encrypted_password("EBICS User", self.user.name, "secret", "passphrase")
+
+	def suspend_access(self):
+		self.set_up_active_user()
 		self.call(suspend_access, signature_passphrase="secret")
 
 	def test_suspend_access_discards_keys(self):
@@ -402,6 +414,17 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 			pluck="name",
 		)
 		self.assertEqual(attachments, [other_file.name])
+
+	def test_suspend_access_with_unreadable_stored_passphrase(self):
+		self.set_up_active_user()
+
+		with patch.dict(frappe.conf, {"encryption_key": Fernet.generate_key().decode()}):
+			with self.assertRaisesRegex(frappe.ValidationError, "enter the passphrase"):
+				self.call(suspend_access, signature_passphrase="secret")
+			self.manager.suspend_access.assert_not_called()
+
+			self.call(suspend_access, signature_passphrase="secret", passphrase="secret")
+			self.manager.suspend_access.assert_called_once()
 
 	def test_suspend_access_respects_disable_ebics(self):
 		with (

@@ -324,16 +324,15 @@ function suspend_access(frm) {
 					"This asks your bank to suspend the access of this EBICS User (order type SPR) and deletes the keys in this system. You cannot undo this. To use EBICS again, you have to initialize this user with new keys and send a new INI letter to your bank. Your bank may have to reset the user first.",
 				)}</p>`,
 			},
-			...(frm.doc.passphrase
-				? []
-				: [
-						{
-							fieldname: "passphrase",
-							label: __("Passphrase"),
-							fieldtype: "Password",
-							reqd: 1,
-						},
-				  ]),
+			{
+				fieldname: "passphrase",
+				label: __("Passphrase"),
+				fieldtype: "Password",
+				reqd: frm.doc.passphrase ? 0 : 1,
+				description: frm.doc.passphrase
+					? __("Leave empty to use the stored passphrase.")
+					: null,
+			},
 			{
 				fieldname: "signature_passphrase",
 				label: __("Signature Passphrase"),

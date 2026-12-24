@@ -345,6 +345,14 @@ def suspend_access(ebics_user: str, signature_passphrase: str, passphrase: str |
 	user = frappe.get_doc("EBICS User", ebics_user)
 	user.check_permission("write")
 
+	# The stored passphrase is unreadable if the encryption key of the site has changed.
+	passphrase = passphrase or user.get_passphrase()
+	if not passphrase:
+		frappe.throw(
+			_("The stored passphrase is missing or unreadable. Please enter the passphrase."),
+			title=_("Passphrase Required"),
+		)
+
 	try:
 		manager = get_ebics_manager(user, passphrase=passphrase, sig_passphrase=signature_passphrase)
 	except ValueError as e:
