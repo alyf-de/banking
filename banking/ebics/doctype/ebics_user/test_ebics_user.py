@@ -14,7 +14,7 @@ from pypdf import PdfWriter
 from requests import Response
 
 from banking.connectors.admin_request import AdminRequest
-from banking.ebics.doctype.ebics_user.ebics_user import download_bank_keys, initialize
+from banking.ebics.doctype.ebics_user.ebics_user import download_bank_keys, initialize, suspend_access
 from banking.ebics.utils import register_fintech
 
 EBICS_USER_MODULE = "banking.ebics.doctype.ebics_user.ebics_user"
@@ -348,6 +348,40 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 
 		self.manager.create_user_keys.assert_not_called()
 		self.manager.send_signature_key.assert_not_called()
+
+	def suspend_access(self):
+		self.user.db_set({"initialized": 1, "ini_sent": 1, "bank_keys_activated": 1, "keyring": KEYRING})
+		set_encrypted_password("EBICS User", self.user.name, "secret", "passphrase")
+		self.call(suspend_access, signature_passphrase="secret")
+
+	def test_suspend_access_discards_keys(self):
+		self.suspend_access()
+
+		self.manager.suspend_access.assert_called_once()
+		self.user.reload()
+		self.assertFalse(self.user.initialized)
+		self.assertFalse(self.user.bank_keys_activated)
+		self.assertFalse(self.user.keyring)
+		self.assertIsNone(self.user.get_password("passphrase", raise_exception=False))
+		self.assertTrue(
+			frappe.db.exists(
+				"EBICS Request",
+				{"ebics_user": self.user.name, "order_type": "SPR", "status": "Successful"},
+			)
+		)
+
+		self.initialize()
+		self.manager.create_user_keys.assert_called_once()
+		self.manager.send_signature_key.assert_called_once()
+
+	def test_failed_suspension_keeps_keys(self):
+		self.manager.suspend_access.side_effect = ConnectionError("SPR failed")
+		self.assertRaises(ConnectionError, self.suspend_access)
+
+		self.user.reload()
+		self.assertTrue(self.user.initialized)
+		self.assertTrue(self.user.bank_keys_activated)
+		self.assertEqual(self.user.keyring, KEYRING)
 
 	def test_known_ebics_error_explains_what_to_check(self):
 		error = get_ebics_technical_error()

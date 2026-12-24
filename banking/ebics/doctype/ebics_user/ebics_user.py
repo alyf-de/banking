@@ -8,10 +8,16 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import get_link_to_form
 from frappe.utils.data import comma_and, getdate
+from frappe.utils.password import remove_encrypted_password
 from frappe.utils.synchronization import filelock
 from requests import Response
 
-from banking.ebics.utils import get_ebics_manager, get_protocol_versions, sync_ebics_transactions
+from banking.ebics.utils import (
+	get_ebics_manager,
+	get_protocol_versions,
+	log_request,
+	sync_ebics_transactions,
+)
 from banking.klarna_kosma_integration.admin import Admin
 
 
@@ -210,6 +216,19 @@ class EBICSUser(Document):
 	def get_keyring(self) -> dict:
 		return json.loads(self.keyring) if self.keyring else {}
 
+	def reset_initialization(self):
+		"""Discard the keys and their passphrase, so that the user can be initialized with new ones."""
+		remove_encrypted_password(self.doctype, self.name, "passphrase")
+		self.db_set(
+			{
+				"initialized": 0,
+				"ini_sent": 0,
+				"bank_keys_activated": 0,
+				"keyring": None,
+				"passphrase": None,
+			}
+		)
+
 
 def get_ebics_ids(user: EBICSUser) -> tuple:
 	"""Return the combination of IDs that is registered with the admin backend."""
@@ -305,6 +324,33 @@ def confirm_bank_keys(ebics_user: str, passphrase: str | None = None):
 	manager = get_ebics_manager(user, passphrase=passphrase)
 	manager.activate_bank_keys()
 	user.db_set("bank_keys_activated", 1)
+
+
+@frappe.whitelist(methods=["POST"])
+def suspend_access(ebics_user: str, signature_passphrase: str, passphrase: str | None = None):
+	"""Suspend the access of the EBICS User at the bank (SPR) and discard the local keys."""
+	ensure_ebics_is_enabled()
+
+	user = frappe.get_doc("EBICS User", ebics_user)
+	user.check_permission("write")
+
+	try:
+		manager = get_ebics_manager(user, passphrase=passphrase, sig_passphrase=signature_passphrase)
+	except ValueError as e:
+		if "wrong passphrase" not in str(e):
+			raise
+
+		frappe.throw(_("Please check the passphrases and try again."), title=_("Wrong Passphrase"))
+
+	with explain_ebics_errors(user):
+		manager.suspend_access()
+
+	user.reset_initialization()
+	# We cannot undo the suspension at the bank, so a later error must not bring back the old keys.
+	frappe.db.commit()  # nosemgrep
+
+	request_log = log_request(user.name, "SPR", "User", {})
+	request_log.db_set("status", "Successful")
 
 
 @frappe.whitelist(methods=["POST"])
