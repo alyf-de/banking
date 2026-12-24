@@ -97,6 +97,10 @@ class EBICSManager:
 	def activate_bank_keys(self) -> None:
 		self.bank.activate_keys()
 
+	def suspend_access(self) -> None:
+		"""Suspend the access of the current user at the bank (SPR). Needs the signature key."""
+		self.get_client().SPR()
+
 	def get_permitted_order_types(self, level: str = "T") -> list[str]:
 		"""Return a list of individual order types for the given (or unspecified) authorisation level."""
 		client = self.get_client()
