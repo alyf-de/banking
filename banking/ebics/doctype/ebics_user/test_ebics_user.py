@@ -6,13 +6,9 @@ from io import BytesIO
 from unittest.mock import MagicMock, patch
 
 import frappe
-<<<<<<< HEAD
-from frappe.tests.utils import FrappeTestCase
-=======
 from cryptography.fernet import Fernet
 from frappe.model.delete_doc import check_if_doc_is_linked
-from frappe.tests import IntegrationTestCase
->>>>>>> e4c334d (feat(EBICS User): suspend access at the bank (SPR) (#514))
+from frappe.tests.utils import FrappeTestCase
 from frappe.utils.file_lock import LockTimeoutError
 from frappe.utils.password import set_encrypted_password
 from frappe.utils.synchronization import filelock
