@@ -6,6 +6,8 @@ from io import BytesIO
 from unittest.mock import MagicMock, patch
 
 import frappe
+from cryptography.fernet import Fernet
+from frappe.model.delete_doc import check_if_doc_is_linked
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils.file_lock import LockTimeoutError
 from frappe.utils.password import set_encrypted_password
@@ -14,7 +16,7 @@ from pypdf import PdfWriter
 from requests import Response
 
 from banking.connectors.admin_request import AdminRequest
-from banking.ebics.doctype.ebics_user.ebics_user import download_bank_keys, initialize
+from banking.ebics.doctype.ebics_user.ebics_user import download_bank_keys, initialize, suspend_access
 from banking.ebics.utils import register_fintech
 
 EBICS_USER_MODULE = "banking.ebics.doctype.ebics_user.ebics_user"
@@ -349,6 +351,99 @@ class TestInitializeEBICSUser(FrappeTestCase):
 		self.manager.create_user_keys.assert_not_called()
 		self.manager.send_signature_key.assert_not_called()
 
+	def set_up_active_user(self):
+		self.user.db_set(
+			{
+				"initialized": 1,
+				"ini_sent": 1,
+				"bank_keys_activated": 1,
+				"keyring": KEYRING,
+				"passphrase": "******",
+			}
+		)
+		set_encrypted_password("EBICS User", self.user.name, "secret", "passphrase")
+
+	def suspend_access(self):
+		self.set_up_active_user()
+		self.call(suspend_access, signature_passphrase="secret")
+
+	def test_suspend_access_discards_keys(self):
+		self.suspend_access()
+
+		self.manager.suspend_access.assert_called_once()
+		self.user.reload()
+		self.assertFalse(self.user.initialized)
+		self.assertFalse(self.user.bank_keys_activated)
+		self.assertFalse(self.user.keyring)
+		self.assertIsNone(self.user.get_password("passphrase", raise_exception=False))
+		self.assertTrue(
+			frappe.db.exists(
+				"Comment",
+				{
+					"reference_doctype": "EBICS User",
+					"reference_name": self.user.name,
+					"content": ("like", "%SPR%"),
+				},
+			)
+		)
+		check_if_doc_is_linked(self.user)  # The user can still be deleted
+
+		self.initialize()
+		self.manager.create_user_keys.assert_called_once()
+		self.manager.send_signature_key.assert_called_once()
+
+	def test_suspend_access_removes_only_the_ini_letter(self):
+		self.user.attach_ini_letter(make_pdf())
+		self.user.attach_ini_letter(make_pdf(width=200))  # Same name, so Frappe adds a suffix
+		other_file = frappe.get_doc(
+			{
+				"doctype": "File",
+				"file_name": f"ini_letter_{self.user.name}_signed.txt",
+				"attached_to_doctype": "EBICS User",
+				"attached_to_name": self.user.name,
+				"is_private": 1,
+				"content": "signed",
+			}
+		).insert()
+
+		self.suspend_access()
+
+		attachments = frappe.get_all(
+			"File",
+			filters={"attached_to_doctype": "EBICS User", "attached_to_name": self.user.name},
+			pluck="name",
+		)
+		self.assertEqual(attachments, [other_file.name])
+
+	def test_suspend_access_with_unreadable_stored_passphrase(self):
+		self.set_up_active_user()
+
+		with patch.dict(frappe.conf, {"encryption_key": Fernet.generate_key().decode()}):
+			with self.assertRaisesRegex(frappe.ValidationError, "enter the passphrase"):
+				self.call(suspend_access, signature_passphrase="secret")
+			self.manager.suspend_access.assert_not_called()
+
+			self.call(suspend_access, signature_passphrase="secret", passphrase="secret")
+			self.manager.suspend_access.assert_called_once()
+
+	def test_suspend_access_respects_disable_ebics(self):
+		with (
+			patch.dict(frappe.conf, {"disable_ebics": True}),
+			self.assertRaisesRegex(frappe.ValidationError, "disabled"),
+		):
+			self.suspend_access()
+
+		self.manager.suspend_access.assert_not_called()
+
+	def test_failed_suspension_keeps_keys(self):
+		self.manager.suspend_access.side_effect = ConnectionError("SPR failed")
+		self.assertRaises(ConnectionError, self.suspend_access)
+
+		self.user.reload()
+		self.assertTrue(self.user.initialized)
+		self.assertTrue(self.user.bank_keys_activated)
+		self.assertEqual(self.user.keyring, KEYRING)
+
 	def test_known_ebics_error_explains_what_to_check(self):
 		error = get_ebics_technical_error()
 		self.manager.send_signature_key.side_effect = error(error.EBICS_USER_UNKNOWN)
@@ -366,9 +461,9 @@ class TestInitializeEBICSUser(FrappeTestCase):
 		self.assertRaises(error, self.call, download_bank_keys)
 
 
-def make_pdf() -> bytes:
+def make_pdf(width: int = 100) -> bytes:
 	writer = PdfWriter()
-	writer.add_blank_page(width=100, height=100)
+	writer.add_blank_page(width=width, height=100)
 	pdf = BytesIO()
 	writer.write(pdf)
 	return pdf.getvalue()
