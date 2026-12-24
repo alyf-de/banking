@@ -355,9 +355,14 @@ function suspend_access(frm) {
 						message: __("EBICS access has been suspended."),
 						indicator: "green",
 					});
+					frm.reload_doc();
 				},
-				// The access can be suspended even if the request fails, so reload after errors too.
-				always: () => frm.reload_doc(),
+				error: () => {
+					// The access can be suspended even if the request fails. Keep unsaved changes.
+					if (!frm.is_dirty()) {
+						frm.reload_doc();
+					}
+				},
 			});
 		},
 		__("Suspend EBICS Access"),
