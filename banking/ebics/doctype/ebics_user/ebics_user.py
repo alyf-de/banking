@@ -12,12 +12,7 @@ from frappe.utils.password import remove_encrypted_password
 from frappe.utils.synchronization import filelock
 from requests import Response
 
-from banking.ebics.utils import (
-	get_ebics_manager,
-	get_protocol_versions,
-	log_request,
-	sync_ebics_transactions,
-)
+from banking.ebics.utils import get_ebics_manager, get_protocol_versions, sync_ebics_transactions
 from banking.klarna_kosma_integration.admin import Admin
 
 
@@ -349,8 +344,8 @@ def suspend_access(ebics_user: str, signature_passphrase: str, passphrase: str |
 	# We cannot undo the suspension at the bank, so a later error must not bring back the old keys.
 	frappe.db.commit()  # nosemgrep
 
-	request_log = log_request(user.name, "SPR", "User", {})
-	request_log.db_set("status", "Successful")
+	# A linked EBICS Request would block the deletion of the user.
+	user.add_comment("Info", _("suspended the EBICS access at the bank (SPR)"))
 
 
 @frappe.whitelist(methods=["POST"])

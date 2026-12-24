@@ -6,6 +6,7 @@ from io import BytesIO
 from unittest.mock import MagicMock, patch
 
 import frappe
+from frappe.model.delete_doc import check_if_doc_is_linked
 from frappe.tests import IntegrationTestCase
 from frappe.utils.file_lock import LockTimeoutError
 from frappe.utils.password import set_encrypted_password
@@ -365,10 +366,15 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 		self.assertIsNone(self.user.get_password("passphrase", raise_exception=False))
 		self.assertTrue(
 			frappe.db.exists(
-				"EBICS Request",
-				{"ebics_user": self.user.name, "order_type": "SPR", "status": "Successful"},
+				"Comment",
+				{
+					"reference_doctype": "EBICS User",
+					"reference_name": self.user.name,
+					"content": ("like", "%SPR%"),
+				},
 			)
 		)
+		check_if_doc_is_linked(self.user)  # The user can still be deleted
 
 		self.initialize()
 		self.manager.create_user_keys.assert_called_once()
