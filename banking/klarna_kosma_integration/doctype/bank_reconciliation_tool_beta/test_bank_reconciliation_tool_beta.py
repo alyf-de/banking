@@ -2325,7 +2325,8 @@ class TestBankReconciliationToolBeta(AccountsTestMixin, IntegrationTestCase):
 		"""
 		SI: 101.46 + 18 % tax = 119.72 with 2 % early payment discount of 2.39
 		BT: deposit of 112.33 with an included fee of 5, before the discount date
-		The rounded income and tax loss (2.03 + 0.37) must not exceed the discount of 2.39.
+		The rounded income and tax loss (2.03 + 0.37) exceed the discount of 2.39 by a cent.
+		ERPNext 16.62.0+ books this difference on the round off account, so the total stays 2.39.
 		"""
 		frappe.db.set_single_value("Banking Settings", "enable_automatic_journal_entries_for_bank_fees", 1)
 		frappe.db.set_single_value("Accounts Settings", "book_tax_discount_loss", 1)
@@ -2350,9 +2351,12 @@ class TestBankReconciliationToolBeta(AccountsTestMixin, IntegrationTestCase):
 
 		je = frappe.get_doc("Journal Entry", bt.payment_entries[0].payment_entry)
 		accounts = {row.account: row for row in je.accounts}
-		discount = (
-			accounts["Write Off - _TC"].debit_in_account_currency
-			+ accounts["_Test Account Service Tax - _TC"].debit_in_account_currency
+		# ERPNext before 16.62.0 books no round off row. We correct the first deduction row instead.
+		discount_accounts = ("Write Off - _TC", "_Test Account Service Tax - _TC", "Round Off - _TC")
+		discount = sum(
+			accounts[account].debit_in_account_currency - accounts[account].credit_in_account_currency
+			for account in discount_accounts
+			if account in accounts
 		)
 		self.assertAlmostEqual(discount, 2.39)
 
@@ -2769,13 +2773,18 @@ def setup_usd_bank():
 
 
 def create_currency_exchange(from_currency, to_currency, rate, date=None):
+	date = date or frappe.utils.nowdate()
+	# ERPNext's test bootstrap creates its own rate for today. Replace it with ours.
+	frappe.db.delete(
+		"Currency Exchange", {"date": date, "from_currency": from_currency, "to_currency": to_currency}
+	)
 	frappe.get_doc(
 		{
 			"doctype": "Currency Exchange",
 			"from_currency": from_currency,
 			"to_currency": to_currency,
 			"exchange_rate": rate,
-			"date": date or frappe.utils.nowdate(),
+			"date": date,
 			"for_buying": 1,
 			"for_selling": 1,
 		}

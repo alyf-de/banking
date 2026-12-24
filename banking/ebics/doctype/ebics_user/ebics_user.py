@@ -1,6 +1,7 @@
 # Copyright (c) 2024, ALYF GmbH and contributors
 # For license information, please see license.txt
 import json
+import re
 from contextlib import contextmanager
 
 import frappe
@@ -8,6 +9,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import get_link_to_form
 from frappe.utils.data import comma_and, getdate
+from frappe.utils.password import remove_encrypted_password
 from frappe.utils.synchronization import filelock
 from requests import Response
 
@@ -210,6 +212,30 @@ class EBICSUser(Document):
 	def get_keyring(self) -> dict:
 		return json.loads(self.keyring) if self.keyring else {}
 
+	def reset_initialization(self):
+		"""Discard the keys, their passphrase and INI letter, so that the user can be initialized again."""
+		# Frappe adds a suffix of six characters if the file name is already in use.
+		ini_letter_name = re.compile(rf"ini_letter_{re.escape(self.name)}([0-9a-f]{{6}})?\.pdf")
+		attachments = frappe.get_all(
+			"File",
+			filters={"attached_to_doctype": self.doctype, "attached_to_name": self.name},
+			fields=["name", "file_name"],
+		)
+		for attachment in attachments:
+			if ini_letter_name.fullmatch(attachment.file_name):
+				frappe.delete_doc("File", attachment.name, ignore_permissions=True)
+
+		remove_encrypted_password(self.doctype, self.name, "passphrase")
+		self.db_set(
+			{
+				"initialized": 0,
+				"ini_sent": 0,
+				"bank_keys_activated": 0,
+				"keyring": None,
+				"passphrase": None,
+			}
+		)
+
 
 def get_ebics_ids(user: EBICSUser) -> tuple:
 	"""Return the combination of IDs that is registered with the admin backend."""
@@ -308,6 +334,45 @@ def confirm_bank_keys(ebics_user: str, passphrase: str | None = None):
 
 
 @frappe.whitelist(methods=["POST"])
+def suspend_access(ebics_user: str, signature_passphrase: str, passphrase: str | None = None):
+	"""Suspend the access of the EBICS User at the bank (SPR) and discard the local keys."""
+	ensure_ebics_is_enabled()
+
+	# A staging site can share the EBICS User with production, so it must not suspend the access.
+	if frappe.conf.disable_ebics:
+		frappe.throw(_("EBICS is disabled in the configuration of this site."))
+
+	user = frappe.get_doc("EBICS User", ebics_user)
+	user.check_permission("write")
+
+	# The stored passphrase is unreadable if the encryption key of the site has changed.
+	passphrase = passphrase or user.get_passphrase()
+	if not passphrase:
+		frappe.throw(
+			_("The stored passphrase is missing or unreadable. Please enter the passphrase."),
+			title=_("Passphrase Required"),
+		)
+
+	try:
+		manager = get_ebics_manager(user, passphrase=passphrase, sig_passphrase=signature_passphrase)
+	except ValueError as e:
+		if "wrong passphrase" not in str(e):
+			raise
+
+		frappe.throw(_("Please check the passphrases and try again."), title=_("Wrong Passphrase"))
+
+	with explain_ebics_errors(user):
+		manager.suspend_access()
+
+	user.reset_initialization()
+	# We cannot undo the suspension at the bank, so a later error must not bring back the old keys.
+	frappe.db.commit()  # nosemgrep
+
+	# A linked EBICS Request would block the deletion of the user.
+	user.add_comment("Info", _("suspended the EBICS access at the bank (SPR)"))
+
+
+@frappe.whitelist(methods=["POST"])
 def download_bank_statements(
 	ebics_user: str,
 	from_date: str | None = None,
@@ -385,7 +450,7 @@ def explain_ebics_errors(user: EBICSUser):
 				"The bank does not know this EBICS User. Please check the Partner ID and the User ID."
 			),
 			EbicsTechnicalError.EBICS_INVALID_USER_STATE: _(
-				"The bank has not activated this EBICS User yet. Please wait until your bank has processed the INI letter."
+				"The bank does not accept this order in the current state of the EBICS User. If you sent the INI letter recently, please wait until your bank has processed it. Otherwise, ask your bank about the state of this user."
 			),
 			EbicsTechnicalError.EBICS_INVALID_HOST_ID: _(
 				"The bank does not know this EBICS Host ID. Please check the EBICS Host ID of bank {0}."

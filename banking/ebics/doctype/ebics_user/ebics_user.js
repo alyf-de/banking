@@ -170,6 +170,12 @@ frappe.ui.form.on("EBICS User", {
 				},
 				__("Actions"),
 			);
+
+			frm.add_custom_button(
+				__("Suspend Access"),
+				() => suspend_access(frm),
+				__("Actions"),
+			);
 		}
 	},
 });
@@ -305,6 +311,56 @@ function download_bank_statements(ebics_user, needs_passphrase) {
 		},
 		__("Download Bank Statements"),
 		__("Download"),
+	);
+}
+
+function suspend_access(frm) {
+	frappe.prompt(
+		[
+			{
+				fieldname: "warning",
+				fieldtype: "HTML",
+				options: `<p class="text-danger">${__(
+					"This asks your bank to suspend the access of this EBICS User (order type SPR) and deletes the keys in this system. You cannot undo this. To use EBICS again, you have to initialize this user with new keys and send a new INI letter to your bank. Your bank may have to reset the user first.",
+				)}</p>`,
+			},
+			{
+				fieldname: "passphrase",
+				label: __("Passphrase"),
+				fieldtype: "Password",
+				reqd: frm.doc.passphrase ? 0 : 1,
+				description: frm.doc.passphrase
+					? __("Leave empty to use the stored passphrase.")
+					: null,
+			},
+			{
+				fieldname: "signature_passphrase",
+				label: __("Signature Passphrase"),
+				fieldtype: "Password",
+				reqd: 1,
+			},
+		],
+		(values) => {
+			frappe.call({
+				method: "banking.ebics.doctype.ebics_user.ebics_user.suspend_access",
+				args: {
+					ebics_user: frm.doc.name,
+					signature_passphrase: values.signature_passphrase,
+					passphrase: values.passphrase,
+				},
+				freeze: true,
+				freeze_message: __("Suspending access..."),
+				callback: () => {
+					frappe.show_alert({
+						message: __("EBICS access has been suspended."),
+						indicator: "green",
+					});
+					frm.reload_doc();
+				},
+			});
+		},
+		__("Suspend EBICS Access"),
+		__("Suspend Access"),
 	);
 }
 
