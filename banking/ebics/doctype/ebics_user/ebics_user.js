@@ -357,6 +357,12 @@ function suspend_access(frm) {
 					});
 					frm.reload_doc();
 				},
+				error: () => {
+					// The access can be suspended even if the request fails. Keep unsaved changes.
+					if (!frm.is_dirty()) {
+						frm.reload_doc();
+					}
+				},
 			});
 		},
 		__("Suspend EBICS Access"),
