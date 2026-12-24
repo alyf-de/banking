@@ -174,7 +174,7 @@ frappe.ui.form.on("EBICS User", {
 			frm.add_custom_button(
 				__("Suspend Access"),
 				() => suspend_access(frm),
-				__("Actions"),
+				__("Actions")
 			);
 		}
 	},
@@ -321,7 +321,7 @@ function suspend_access(frm) {
 				fieldname: "warning",
 				fieldtype: "HTML",
 				options: `<p class="text-danger">${__(
-					"This asks your bank to suspend the access of this EBICS User (order type SPR) and deletes the keys in this system. You cannot undo this. To use EBICS again, you have to initialize this user with new keys and send a new INI letter to your bank. Your bank may have to reset the user first.",
+					"This asks your bank to suspend the access of this EBICS User (order type SPR) and deletes the keys in this system. You cannot undo this. To use EBICS again, you have to initialize this user with new keys and send a new INI letter to your bank. Your bank may have to reset the user first."
 				)}</p>`,
 			},
 			{
@@ -360,7 +360,7 @@ function suspend_access(frm) {
 			});
 		},
 		__("Suspend EBICS Access"),
-		__("Suspend Access"),
+		__("Suspend Access")
 	);
 }
 
