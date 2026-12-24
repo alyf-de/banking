@@ -402,6 +402,15 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 		)
 		self.assertEqual(attachments, [other_file.name])
 
+	def test_suspend_access_respects_disable_ebics(self):
+		with (
+			patch.dict(frappe.conf, {"disable_ebics": True}),
+			self.assertRaisesRegex(frappe.ValidationError, "disabled"),
+		):
+			self.suspend_access()
+
+		self.manager.suspend_access.assert_not_called()
+
 	def test_failed_suspension_keeps_keys(self):
 		self.manager.suspend_access.side_effect = ConnectionError("SPR failed")
 		self.assertRaises(ConnectionError, self.suspend_access)

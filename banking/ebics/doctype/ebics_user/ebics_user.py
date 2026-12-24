@@ -338,6 +338,10 @@ def suspend_access(ebics_user: str, signature_passphrase: str, passphrase: str |
 	"""Suspend the access of the EBICS User at the bank (SPR) and discard the local keys."""
 	ensure_ebics_is_enabled()
 
+	# A staging site can share the EBICS User with production, so it must not suspend the access.
+	if frappe.conf.disable_ebics:
+		frappe.throw(_("EBICS is disabled in the configuration of this site."))
+
 	user = frappe.get_doc("EBICS User", ebics_user)
 	user.check_permission("write")
 
