@@ -403,7 +403,7 @@ function reset_keys(frm) {
 
 function get_existing_keys_info(frm) {
 	let info = __(
-		"This EBICS User already has keys from an earlier try. Please enter the same passphrases as in that try. If you forgot them, delete this EBICS User and create a new one.",
+		"This EBICS User already has keys from an earlier try. Please enter the same passphrases as in that try. If you forgot them, use 'Reset Keys' to delete the keys and initialize again.",
 	);
 	if (frm.doc.ini_sent) {
 		info +=

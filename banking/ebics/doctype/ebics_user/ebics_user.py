@@ -270,7 +270,7 @@ def initialize(ebics_user: str, passphrase: str, signature_passphrase: str, stor
 				raise
 
 			message = _(
-				"This EBICS User already has keys from an earlier try. Please enter the same passphrases as in that try. If you forgot them, delete this EBICS User and create a new one."
+				"This EBICS User already has keys from an earlier try. Please enter the same passphrases as in that try. If you forgot them, use 'Reset Keys' to delete the keys and initialize again."
 			)
 			if user.ini_sent:
 				message += " " + _(

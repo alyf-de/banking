@@ -347,6 +347,7 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 			):
 				initialize(self.user.name, "other secret", "other secret", store_passphrase=0)
 
+			self.assertIn("Reset Keys", str(context.exception))
 			self.assertEqual("reset the user" in str(context.exception), bool(ini_sent))
 
 	def test_second_initialization_at_the_same_time_fails(self):
