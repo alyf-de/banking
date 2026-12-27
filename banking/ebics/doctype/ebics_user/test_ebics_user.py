@@ -483,6 +483,16 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 		self.manager.create_user_keys.assert_called_once()
 		self.manager.send_signature_key.assert_called_once()
 
+	def test_reset_keys_during_an_initialization_fails(self):
+		self.set_up_active_user()
+
+		with filelock(f"initialize_ebics_user_{self.user.name}", timeout=0):
+			self.assertRaises(LockTimeoutError, self.call, reset_keys)
+
+		self.user.reload()
+		self.assertTrue(self.user.initialized)
+		self.assertEqual(self.user.keyring, KEYRING)
+
 	def test_known_ebics_error_explains_what_to_check(self):
 		error = get_ebics_technical_error()
 		self.manager.send_signature_key.side_effect = error(error.EBICS_USER_UNKNOWN)

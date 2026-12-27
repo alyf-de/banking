@@ -378,8 +378,10 @@ def reset_keys(ebics_user: str):
 	user = frappe.get_doc("EBICS User", ebics_user)
 	user.check_permission("write")
 
-	user.reset_initialization()
-	user.add_comment("Info", _("discarded the EBICS keys in this system without telling the bank"))
+	# A running initialization would mark the user as initialized after the reset.
+	with filelock(f"initialize_ebics_user_{ebics_user}", timeout=0):
+		user.reset_initialization()
+		user.add_comment("Info", _("discarded the EBICS keys in this system without telling the bank"))
 
 
 @frappe.whitelist(methods=["POST"])
