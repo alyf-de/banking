@@ -270,7 +270,7 @@ def initialize(ebics_user: str, passphrase: str, signature_passphrase: str, stor
 				raise
 
 			message = _(
-				"This EBICS User already has keys from an earlier try. Please enter the same passphrases as in that try. If you forgot them, delete this EBICS User and create a new one."
+				"This EBICS User already has keys from an earlier try. Please enter the same passphrases as in that try. If you forgot them, use 'Reset Keys' to delete the keys and initialize again."
 			)
 			if user.ini_sent:
 				message += " " + _(
@@ -370,6 +370,18 @@ def suspend_access(ebics_user: str, signature_passphrase: str, passphrase: str |
 
 	# A linked EBICS Request would block the deletion of the user.
 	user.add_comment("Info", _("suspended the EBICS access at the bank (SPR)"))
+
+
+@frappe.whitelist(methods=["POST"])
+def reset_keys(ebics_user: str):
+	"""Discard the local keys without telling the bank. For keys that the bank does not accept anymore."""
+	user = frappe.get_doc("EBICS User", ebics_user)
+	user.check_permission("write")
+
+	# A running initialization would mark the user as initialized after the reset.
+	with filelock(f"initialize_ebics_user_{ebics_user}", timeout=0):
+		user.reset_initialization()
+		user.add_comment("Info", _("discarded the EBICS keys in this system without telling the bank"))
 
 
 @frappe.whitelist(methods=["POST"])
