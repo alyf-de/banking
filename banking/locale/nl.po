@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ALYF Banking VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-10-07 00:45+0053\n"
+"POT-Creation-Date: 2026-12-28 00:26+0053\n"
 "PO-Revision-Date: 2025-09-29 23:38+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language: nl\n"
@@ -16,59 +16,68 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.13.1\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: banking/ebics/doctype/ebics_request/ebics_request.js:63
+#, python-brace-format
 msgid "<b>EBICS User</b> '{0}' has <i>Download Batch Transactions</i> enabled. Batch details are stored in separate <b>EBICS Requests</b>, so this re-import might be incomplete. Do you want to continue?"
 msgstr "<b>EBICS-gebruiker</b> '{0}' heeft <i>Sammeloverboekingen downloaden</i> ingeschakeld. Batchdetails worden in afzonderlijke <b>EBICS-aanvragen</b> opgeslagen, dus deze herimport kan incompleet zijn. Wilt u doorgaan?"
 
 #. Header text in the ALYF Banking Workspace
-#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json
+#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json:3
 msgid "<span class=\"h4\">Banking</span>"
 msgstr "<span class=\"h4\">Banking</span>"
 
 #. Description of the 'Ignore Payables Before' (Date) field in DocType 'Banking
 #. Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:134
 msgid "<strong>SEPA Payment Order</strong> will not fetch payables before this date."
 msgstr "<strong>SEPA-betalingsopdracht</strong> haalt geen crediteuren op van vóór deze datum."
 
 #. Description of the 'Reference Fields' (Table) field in DocType 'Banking
 #. Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:103
 msgid "<ul><li>It stores DocType-wise mapping of fields that should be considered as 'reference number' fields in Bank Reconciliation Tool Beta</li><li>Link and Data fields are supported</li><li>The field must have a singular reference number for matching with Bank Transactions</li></ul>"
 msgstr "<ul><li>Slaat DocType-gewijs de toewijzing op van velden die moeten worden beschouwd als 'referentienummer'-velden in Bankafstemming Beta</li><li>Link- en Datavelden worden ondersteund</li><li>Het veld moet een enkelvoudig referentienummer bevatten dat kan overeenkomen met Banktransacties</li></ul>"
 
 #. Content of the 'filter_description' (HTML) field in DocType 'Bank
 #. Reconciliation Rule'
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.json
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.json:62
 msgid "A <b>Journal Entry</b> is created automatically, when a submitted <b>Bank Transaction</b> matches these filters.<br>Please define these filters as strictly as possible to avoid accounting errors.<br><br>"
 msgstr "Er wordt automatisch een <b>dagboekboeking</b> aangemaakt wanneer een geboekte <b>banktransactie</b> overeenkomt met deze filters.<br>Definieer deze filters zo strikt mogelijk om boekingsfouten te voorkomen.<br><br>"
 
+#: banking/overrides/bank_account.py:84
+#, python-brace-format
+msgid "A Bank Account with IBAN {0} and currency {1} already exists: {2}"
+msgstr "Er bestaat al een bankrekening met IBAN {0} en valuta {1}: {2}"
+
 #: banking/custom/expense_claim.py:23
+#, python-brace-format
 msgid "A SEPA Payment Order already exists for Expense Claim {0}."
 msgstr "Er bestaat al een SEPA-betalingsopdracht voor onkostennota {0}."
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/create_tab.js:41
+#, python-brace-format
 msgid "A draft {0} is already linked to this transaction. Open it to continue editing or submit."
 msgstr "Er is al een concept {0} gekoppeld aan deze transactie. Open het om verder te bewerken of te boeken."
 
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.py:232
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.py:233
+#, python-brace-format
 msgid "A new version of the Banking app is available ({0}). Please update your instance."
 msgstr "Een nieuwe versie van de Banking-app is beschikbaar ({0}). Update uw instantie."
 
 #. Name of a Workspace
-#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json
+#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json:13
 msgid "ALYF Banking"
 msgstr "ALYF Banking"
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/details_tab.js:138
-#: banking/public/js/bank_reconciliation_beta/panel_manager.js:555
+#: banking/public/js/bank_reconciliation_beta/panel_manager.js:578
 msgid "Account Holder"
 msgstr "Rekeninghouder"
 
 #. Label of a Section Break field in DocType 'Bank Reconciliation Rule'
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.json
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.json:32
 msgid "Account Settings"
 msgstr "Rekeninginstellingen"
 
@@ -82,33 +91,40 @@ msgid "Add at least one filter to see match counts."
 msgstr "Voeg ten minste één filter toe om het aantal overeenkomsten te zien."
 
 #. Label of a Data field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:63
 msgid "Admin URL"
 msgstr "Admin-URL"
 
 #: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.py:160
+#, python-brace-format
 msgid "Amount updated to {0} in row {1}."
 msgstr "Bedrag bijgewerkt naar {0} in rij {1}."
 
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:328
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:327
 msgid "Amounts not updated."
 msgstr "Bedragen niet bijgewerkt."
 
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:321
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:320
 msgid "Amounts updated."
 msgstr "Bedragen bijgewerkt."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:194
-#: banking/ebics/doctype/ebics_user/ebics_user.js:212
-#: banking/ebics/doctype/ebics_user/ebics_user.js:290
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.py:295
+msgid "An EBICS User on this site uses this registration. Delete the EBICS User instead."
+msgstr "Een EBICS-gebruiker op deze site gebruikt deze registratie. Verwijder in plaats daarvan de EBICS-gebruiker."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.js:220
+#: banking/ebics/doctype/ebics_user/ebics_user.js:238
+#: banking/ebics/doctype/ebics_user/ebics_user.js:316
 msgid "An error occurred"
 msgstr "Er is een fout opgetreden"
 
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.js:76
+#, python-brace-format
 msgid "Applied: {0}"
 msgstr "Toegepast: {0}"
 
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.js:63
+#, python-brace-format
 msgid "Apply this rule to {0} unreconciled Bank Transaction(s)? This will create Journal Entries and cannot be undone easily."
 msgstr "Deze regel toepassen op {0} niet-afgestemde banktransactie(s)? Dit maakt dagboekboekingen aan en kan niet eenvoudig ongedaan worden gemaakt."
 
@@ -116,7 +132,7 @@ msgstr "Deze regel toepassen op {0} niet-afgestemde banktransactie(s)? Dit maakt
 msgid "Approved"
 msgstr "Goedgekeurd"
 
-#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:395
+#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:411
 msgid "Are you trying to reconcile vouchers of different parties? This action will reconcile vouchers using a Journal Entry."
 msgstr "Probeert u documenten van verschillende partijen af te stemmen? Deze actie stemt documenten af met een dagboekboeking."
 
@@ -124,7 +140,7 @@ msgstr "Probeert u documenten van verschillende partijen af te stemmen? Deze act
 msgid "Authentication error due to invalid credentials."
 msgstr "Authenticatiefout door ongeldige inloggegevens."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:629
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:630
 msgid "Auto Reconciliation Complete"
 msgstr "Automatische afstemming voltooid"
 
@@ -137,18 +153,21 @@ msgid "Auto reconcile bank transactions based on matching reference numbers?"
 msgstr "Banktransacties automatisch afstemmen op basis van overeenkomende referentienummers?"
 
 #: banking/overrides/bank_transaction.py:471
+#, python-brace-format
 msgid "Auto-created from Bank Transaction {0}"
 msgstr "Automatisch aangemaakt vanuit banktransactie {0}"
 
 #: banking/overrides/bank_transaction.py:467
+#, python-brace-format
 msgid "Auto-created from Bank Transaction {0} by Bank Reconciliation Rule {1}"
 msgstr "Automatisch aangemaakt vanuit banktransactie {0} door bankafstemmingsregel {1}"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:719
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:850
+#, python-brace-format
 msgid "Automatic handling of the included bank fee is not supported for foreign-currency bank accounts when reconciling this voucher. Payment Entry deductions must be in company currency ({0}), but this Bank Transaction fee is in {1}. Please reconcile and book the fee manually with a Journal Entry if appropriate."
 msgstr "Automatische verwerking van de inbegrepen bankkosten wordt niet ondersteund voor bankrekeningen in vreemde valuta bij het afstemmen van dit document. Aftrekposten in de betalingsboeking moeten in de bedrijfsvaluta ({0}) zijn, maar de kosten van deze banktransactie zijn in {1}. Stem af en boek de kosten handmatig met een dagboekboeking indien van toepassing."
 
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.py:63
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.py:64
 msgid "Automatic journal entries for bank fees can only be enabled when all company Bank Accounts have a Bank Fee Account."
 msgstr "Automatische dagboekboekingen voor bankkosten kunnen alleen worden ingeschakeld wanneer alle bedrijfsbankrekeningen een bankkostenrekening hebben."
 
@@ -165,106 +184,123 @@ msgid "Bank Account is required"
 msgstr "Bankrekening is verplicht"
 
 #: banking/ebics/utils.py:247
-msgid "Bank Account not found for IBAN {0}"
-msgstr "Bankrekening niet gevonden voor IBAN {0}"
+#, python-brace-format
+msgid "Bank Account not found for IBAN {0} and currency {1}"
+msgstr "Geen bankrekening gevonden voor IBAN {0} en valuta {1}"
 
 #: banking/custom_fields.py:138
 msgid "Bank Fee Account"
 msgstr "Bankkostenrekening"
 
-#: banking/overrides/bank_account.py:51
+#: banking/overrides/bank_account.py:53
 msgid "Bank Fee Account is mandatory for company Bank Accounts while automatic journal entries for bank fees are enabled in Banking Settings."
 msgstr "Bankkostenrekening is verplicht voor bedrijfsbankrekeningen zolang automatische dagboekboekingen voor bankkosten zijn ingeschakeld in Banking-instellingen."
 
 #. Label of a Check field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:102
 msgid "Bank Keys Activated"
 msgstr "Banksleutels geactiveerd"
 
 #. Label of a Tab Break field in DocType 'Banking Settings'
 #. Label of a shortcut in the ALYF Banking Workspace
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
-#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:100
+#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json:118
 msgid "Bank Reconciliation"
 msgstr "Bankafstemming"
 
 #. Name of a DocType
 #. Label of a Link in the ALYF Banking Workspace
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.json
-#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.json:102
+#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json:76
 msgid "Bank Reconciliation Rule"
 msgstr "Bankafstemmingsregel"
 
 #. Name of a DocType
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.json
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.json:106
 msgid "Bank Reconciliation Tool Beta"
 msgstr "Bankafstemming Beta"
 
-#: banking/overrides/bank_transaction.py:184
+#: banking/overrides/bank_transaction.py:185
+#, python-brace-format
 msgid "Bank Transaction {0} has no deposit or withdrawal but has an included fee of {1}. Automatic bank fee reconciliation was skipped; please review manually."
 msgstr "Banktransactie {0} heeft geen storting of opname, maar wel inbegrepen kosten van {1}. Automatische afstemming van bankkosten is overgeslagen; controleer handmatig."
 
 #: banking/overrides/bank_transaction.py:316
+#, python-brace-format
 msgid "Bank Transaction {0} has no party, but target account {1} is a {2} account."
 msgstr "Banktransactie {0} heeft geen partij, maar doelrekening {1} is een {2}-rekening."
 
-#: banking/overrides/bank_transaction.py:321
+#: banking/overrides/bank_transaction.py:322
+#, python-brace-format
 msgid "Bank Transaction {0} has party type {1}, which cannot be booked against the {2} account {3}."
 msgstr "Banktransactie {0} heeft partijtype {1}, dat niet geboekt kan worden tegen de {2}-rekening {3}."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:259
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:261
+#, python-brace-format
 msgid "Bank Transaction {0} is already reserved by draft {1} {2}. Submit or delete that voucher before creating another."
 msgstr "Banktransactie {0} is al gereserveerd door concept {1} {2}. Boek of verwijder dat document voordat u een ander aanmaakt."
 
 #: banking/overrides/voucher_reconciliation.py:15
+#, python-brace-format
 msgid "Bank Transaction {0} is not reserved for {1} {2}."
 msgstr "Banktransactie {0} is niet gereserveerd voor {1} {2}."
 
-#: banking/overrides/bank_transaction.py:59
-#: banking/overrides/bank_transaction.py:162
+#: banking/overrides/bank_transaction.py:60
+#: banking/overrides/bank_transaction.py:163
+#, python-brace-format
 msgid "Bank Transaction {0} is reserved by draft {1} {2}. Submit or delete that voucher before reconciling other entries."
 msgstr "Banktransactie {0} is gereserveerd door concept {1} {2}. Boek of verwijder dat document voordat u andere boekingen afstemt."
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/actions_panel_manager.js:143
+#, python-brace-format
 msgid "Bank Transaction {0} partially matched."
 msgstr "Banktransactie {0} gedeeltelijk gekoppeld."
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/actions_panel_manager.js:140
+#, python-brace-format
 msgid "Bank Transaction {0} partially reconciled."
 msgstr "Banktransactie {0} gedeeltelijk afgestemd."
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/actions_panel_manager.js:154
+#, python-brace-format
 msgid "Bank Transaction {0} reconciled with a new {1}"
 msgstr "Banktransactie {0} afgestemd met een nieuwe {1}"
 
 #. Label of a Link in the ALYF Banking Workspace
 #. Label of a shortcut in the ALYF Banking Workspace
-#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json
+#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json:27
 msgid "Bank Transactions"
 msgstr "Banktransacties"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:739
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:870
 msgid "Bank Transactions with included bank fees must be fully reconciled in one step. Select all matching vouchers at once or unreconcile existing vouchers first."
 msgstr "Banktransacties met inbegrepen bankkosten moeten in één stap volledig worden afgestemd. Selecteer alle overeenkomende documenten tegelijk of hef eerst de afstemming van bestaande documenten op."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:207
+#: banking/ebics/doctype/ebics_user/ebics_user.js:233
 msgid "Bank keys confirmed"
 msgstr "Banksleutels bevestigd"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:283
+#: banking/ebics/doctype/ebics_user/ebics_user.py:478
+#, python-brace-format
+msgid "Bank response: {0}"
+msgstr "Antwoord van de bank: {0}"
+
+#: banking/ebics/doctype/ebics_user/ebics_user.js:309
 msgid "Bank statements are being downloaded in the background."
 msgstr "Bankafschriften worden op de achtergrond gedownload."
 
 #. Description of the 'Start Date' (Date) field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:127
 msgid "Bank transactions that happened before this date must not be imported."
 msgstr "Banktransacties die vóór deze datum plaatsvonden, mogen niet worden geïmporteerd."
 
-#: banking/custom/bank.py:14
+#: banking/custom/bank.py:69
+#, python-brace-format
 msgid "Bank {0} does not have EBICS Host ID or URL set"
 msgstr "Bank {0} heeft geen EBICS Host ID of URL ingesteld"
 
-#: banking/overrides/bank_account.py:91
+#: banking/overrides/bank_account.py:125
+#, python-brace-format
 msgid "Bank {0} has the BIC {1}, but IBAN {2} belongs to the BIC {3}. Please select a Bank with the BIC {3}."
 msgstr "Bank {0} heeft BIC {1}, maar IBAN {2} hoort bij BIC {3}. Selecteer een bank met BIC {3}."
 
@@ -272,11 +308,9 @@ msgstr "Bank {0} heeft BIC {1}, maar IBAN {2} hoort bij BIC {3}. Selecteer een b
 msgid "Banking Action has failed due to the following error(s):"
 msgstr "Banking-actie is mislukt door de volgende fout(en):"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.py:72
-#: banking/ebics/doctype/ebics_user/ebics_user.py:75
-#: banking/ebics/doctype/ebics_user/ebics_user.py:82
-#: banking/ebics/doctype/ebics_user/ebics_user.py:85 banking/ebics/utils.py:153
-#: banking/ebics/utils.py:217 banking/ebics/utils.py:246
+#: banking/ebics/utils.py:153 banking/ebics/utils.py:217
+#: banking/ebics/utils.py:246 banking/ebics/utils.py:304
+#: banking/ebics/utils.py:314
 #: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.py:260
 #: banking/klarna_kosma_integration/exception_handler.py:23
 #: banking/klarna_kosma_integration/exception_handler.py:39
@@ -294,55 +328,55 @@ msgid "Banking Error"
 msgstr "Banking-fout"
 
 #. Name of a DocType
-#: banking/klarna_kosma_integration/doctype/banking_reference_mapping/banking_reference_mapping.json
+#: banking/klarna_kosma_integration/doctype/banking_reference_mapping/banking_reference_mapping.json:35
 msgid "Banking Reference Mapping"
 msgstr "Banking Referentietoewijzing"
 
 #. Name of a DocType
 #. Label of a Link in the ALYF Banking Workspace
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
-#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:147
+#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json:56
 msgid "Banking Settings"
 msgstr "Banking-instellingen"
 
-#: banking/ebics/utils.py:207 banking/ebics/utils.py:268
+#: banking/ebics/utils.py:207 banking/ebics/utils.py:269
 msgid "Banking Warning"
 msgstr "Banking-waarschuwing"
 
 #. Label of a Select field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:107
 msgid "Batch Booking"
 msgstr "Batchboeking"
 
 #. Option for the 'Scheme' (Select) field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:151
 msgid "CBICrossBorderPaymentRequestLogMsg.00.01.01"
 msgstr "CBICrossBorderPaymentRequestLogMsg.00.01.01"
 
 #. Option for the 'Scheme' (Select) field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:151
 msgid "CBIPaymentRequest.00.04.00"
 msgstr "CBIPaymentRequest.00.04.00"
 
 #. Option for the 'Scheme' (Select) field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:151
 msgid "CBIPaymentRequest.00.04.01"
 msgstr "CBIPaymentRequest.00.04.01"
 
 #. Option for the 'Charges' (Select) field in DocType 'SEPA Payment'
-#: banking/ebics/doctype/sepa_payment/sepa_payment.json
+#: banking/ebics/doctype/sepa_payment/sepa_payment.json:77
 msgid "CRED"
 msgstr "Crediteur"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:310
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:311
 msgid "Cannot create Journal Entry for a Bank Transaction with both Deposit and Withdrawal"
 msgstr "Kan geen dagboekboeking aanmaken voor een banktransactie met zowel storting als opname"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:689
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:819
 msgid "Cannot make Reconciliation Payment Entry against multiple doctypes"
 msgstr "Kan geen afstemmingsbetalingsboeking aanmaken tegen meerdere documenttypen"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:696
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:826
 msgid "Cannot make Reconciliation Payment Entry against multiple parties"
 msgstr "Kan geen afstemmingsbetalingsboeking aanmaken tegen meerdere partijen"
 
@@ -350,17 +384,17 @@ msgstr "Kan geen afstemmingsbetalingsboeking aanmaken tegen meerdere partijen"
 msgid "Cannot reapply a disabled Bank Reconciliation Rule."
 msgstr "Een uitgeschakelde bankafstemmingsregel kan niet opnieuw worden toegepast."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:109
-#: banking/ebics/doctype/ebics_user/ebics_user.js:156
+#: banking/ebics/doctype/ebics_user/ebics_user.js:120
+#: banking/ebics/doctype/ebics_user/ebics_user.js:167
 msgid "Change Protocol Version"
 msgstr "Protocolversie wijzigen"
 
 #. Label of a Select field in DocType 'SEPA Payment'
-#: banking/ebics/doctype/sepa_payment/sepa_payment.json
+#: banking/ebics/doctype/sepa_payment/sepa_payment.json:76
 msgid "Charges"
 msgstr "Kosten"
 
-#: banking/overrides/bank_account.py:26
+#: banking/overrides/bank_account.py:27
 msgid "Company Account and Bank Fee Account must be in the same currency!"
 msgstr "Bedrijfsrekening en bankkostenrekening moeten dezelfde valuta hebben!"
 
@@ -407,7 +441,7 @@ msgid "Creating SEPA Payment Order ..."
 msgstr "SEPA-betalingsopdracht aanmaken ..."
 
 #. Label of a Section Break field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:110
 msgid "Credentials"
 msgstr "Inloggegevens"
 
@@ -420,18 +454,18 @@ msgid "Currency conversion reconcile is only supported for one voucher at a time
 msgstr "Valutaomrekening afstemmen wordt alleen ondersteund voor één document tegelijk."
 
 #. Label of a Data field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:54
 msgid "Customer ID"
 msgstr "Klant-ID"
 
 #. Option for the 'Charges' (Select) field in DocType 'SEPA Payment'
-#: banking/ebics/doctype/sepa_payment/sepa_payment.json
+#: banking/ebics/doctype/sepa_payment/sepa_payment.json:77
 msgid "DEBT"
 msgstr "Debiteur"
 
 #. Option for the 'Transmission Type' (Select) field in DocType 'SEPA Payment
 #. Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:135
 msgid "DOWNLOADED"
 msgstr "GEDOWNLOAD"
 
@@ -443,7 +477,8 @@ msgstr "Standaardbetaalwijze"
 msgid "Default Mode of Payment for fetching payables into a SEPA Payment Order."
 msgstr "Standaardbetaalwijze voor het ophalen van crediteuren in een SEPA-betalingsopdracht."
 
-#: banking/overrides/bank_account.py:40
+#: banking/overrides/bank_account.py:41
+#, python-brace-format
 msgid "Default Mode of Payment {0} does not book to account {1}."
 msgstr "Standaardbetaalwijze {0} boekt niet op rekening {1}."
 
@@ -453,6 +488,7 @@ msgid "Developer mode is enabled. Please disable it to continue auto-syncing ban
 msgstr "Ontwikkelaarsmodus is ingeschakeld. Schakel deze uit om automatische synchronisatie van banktransacties voort te zetten."
 
 #: banking/custom/bank_reconciliation_tool.js:8
+#, python-brace-format
 msgid "Did you mean {0}?"
 msgstr "Meent u {0}?"
 
@@ -460,13 +496,13 @@ msgstr "Meent u {0}?"
 msgid "DocType must be Supplier or Employee."
 msgstr "DocType moet Leverancier of Werknemer zijn."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:104
-#: banking/ebics/doctype/ebics_user/ebics_user.js:295
+#: banking/ebics/doctype/ebics_user/ebics_user.js:115
+#: banking/ebics/doctype/ebics_user/ebics_user.js:321
 msgid "Download Bank Statements"
 msgstr "Bankafschriften downloaden"
 
 #. Label of a Check field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:163
 msgid "Download Batch Transactions"
 msgstr "Sammeloverboekingen downloaden"
 
@@ -486,26 +522,31 @@ msgstr "Gedownload"
 msgid "Due Until"
 msgstr "Vervalt tot"
 
-#: banking/overrides/bank_transaction.py:82
+#: banking/overrides/bank_transaction.py:83
+#, python-brace-format
 msgid "Due to Period Closing, you cannot reconcile unpaid vouchers with a Bank Transaction before {0}"
 msgstr "Vanwege periode-afsluiting kunt u onbetaalde documenten niet afstemmen met een banktransactie vóór {0}"
 
 #. Label of a Section Break field in DocType 'Banking Settings'
 #: banking/custom_fields.py:12
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:75
 msgid "EBICS"
 msgstr "EBICS"
 
-#: banking/custom/bank.py:15
+#: banking/custom/bank.py:70
 msgid "EBICS Configuration Missing"
 msgstr "EBICS-configuratie ontbreekt"
+
+#: banking/ebics/doctype/ebics_user/ebics_user.py:479
+msgid "EBICS Error"
+msgstr "EBICS-fout"
 
 #: banking/custom_fields.py:18
 msgid "EBICS Host ID"
 msgstr "EBICS Host-ID"
 
 #. Label of a Data field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:126
 msgid "EBICS Order ID"
 msgstr "EBICS-ordernummer"
 
@@ -515,8 +556,8 @@ msgstr "EBICS-protocolversies"
 
 #. Name of a DocType
 #. Linked DocType in EBICS User's connections
-#: banking/ebics/doctype/ebics_request/ebics_request.json
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_request/ebics_request.json:59
+#: banking/ebics/doctype/ebics_user/ebics_user.json:177
 msgid "EBICS Request"
 msgstr "EBICS-aanvraag"
 
@@ -526,43 +567,55 @@ msgstr "EBICS-URL"
 
 #. Label of a Link field in DocType 'EBICS Request'
 #. Name of a DocType
-#: banking/ebics/doctype/ebics_request/ebics_request.json
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_request/ebics_request.json:20
+#: banking/ebics/doctype/ebics_user/ebics_user.json:184
 #: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:237
 msgid "EBICS User"
 msgstr "EBICS-gebruiker"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.py:73
-msgid "EBICS User limit exceeded."
-msgstr "EBICS-gebruikerslimiet overschreden."
-
 #. Label of a Link in the ALYF Banking Workspace
-#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json
+#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json:66
 msgid "EBICS Users"
 msgstr "EBICS-gebruikers"
+
+#: banking/ebics/doctype/ebics_user/ebics_user.js:364
+msgid "EBICS access has been suspended."
+msgstr "De EBICS-toegang is geblokkeerd."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.py:343
+msgid "EBICS is disabled in the configuration of this site."
+msgstr "EBICS is uitgeschakeld in de configuratie van deze site."
+
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:274
+msgid "EBICS registration removed"
+msgstr "EBICS-registratie verwijderd"
 
 #: banking/ebics/doctype/ebics_request/ebics_request.js:43
 msgid "EBICS transactions re-imported successfully."
 msgstr "EBICS-transacties succesvol reimporteerd."
 
 #. Label of a Data field in DocType 'SEPA Payment'
-#: banking/ebics/doctype/sepa_payment/sepa_payment.json
+#: banking/ebics/doctype/sepa_payment/sepa_payment.json:70
 msgid "EREF"
 msgstr "EREF"
+
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:211
+msgid "Each EBICS registration of your subscription has an EBICS User on this site."
+msgstr "Elke EBICS-registratie van uw abonnement heeft een EBICS-gebruiker op deze site."
 
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.py:360
 msgid "Each rule may only appear once"
 msgstr "Elke regel mag slechts één keer voorkomen"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:113
+#: banking/ebics/doctype/ebics_user/ebics_user.js:124
 msgid "Ebics 2.5 (H004)"
 msgstr "EBICS 2.5 (H004)"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:117
+#: banking/ebics/doctype/ebics_user/ebics_user.js:128
 msgid "Ebics 3.0 (H005)"
 msgstr "EBICS 3.0 (H005)"
 
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:89
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:92
 msgid "Ebics Users"
 msgstr "EBICS-gebruikers"
 
@@ -571,7 +624,7 @@ msgid "Edit in Full Page"
 msgstr "Bewerken op volledige pagina"
 
 #. Description of the 'Admin URL' (Data) field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:59
 msgid "Eg: https://banking.alyf.de"
 msgstr "Bijv.: https://banking.alyf.de"
 
@@ -588,40 +641,40 @@ msgid "Employee Bank Account was not created."
 msgstr "Werknemersbankrekening is niet aangemaakt."
 
 #. Label of a Check field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:126
 msgid "Enable Automatic Journal Entries for Bank Fees"
 msgstr "Automatische dagboekboekingen voor bankkosten inschakelen"
 
 #. Label of a Check field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:95
 msgid "Enable EBICS (New)"
 msgstr "EBICS inschakelen (Nieuw)"
 
 #. Description of the 'Needs Certificate' (Check) field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:84
 msgid "Enable this for EBICS accounts whose key management is based on certificates."
 msgstr "Schakel dit in voor EBICS-accounts waarvan het sleutelbeheer op certificaten is gebaseerd."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:180
+#: banking/ebics/doctype/ebics_user/ebics_user.js:206
 msgid "Enter Passphrase"
 msgstr "Wachtwoord invoeren"
 
 #. Description of the 'Execution Date' (Date) field in DocType 'SEPA Payment
 #. Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:95
 msgid "Enter only if scheduled execution at the bank is desired."
 msgstr "Vul alleen in als geplande uitvoering bij de bank gewenst is."
 
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:285
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:284
 msgid "Enter your passphrase"
 msgstr "Voer uw wachtwoord in"
 
 #. Description of the 'Passphrase' (Password) field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:120
 msgid "Enter your password to enable automated, regular syncing. Leave blank if you prefer to sync manually."
 msgstr "Voer uw wachtwoord in om geautomatiseerde, regelmatige synchronisatie in te schakelen. Laat leeg als u handmatig wilt synchroniseren."
 
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:278
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:277
 msgid "Enter your signature passphrase"
 msgstr "Voer uw handtekeningwachtwoord in"
 
@@ -638,11 +691,12 @@ msgid "Exchange Loss"
 msgstr "Verlies wisselkoers"
 
 #. Label of a Date field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:98
 msgid "Execution Date"
 msgstr "Uitvoeringsdatum"
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/create_tab.js:143
+#, python-brace-format
 msgid "Failed to create {0} against {1}"
 msgstr "Aanmaken van {0} tegen {1} mislukt"
 
@@ -658,19 +712,26 @@ msgstr "Laden van regels mislukt. Probeer het opnieuw."
 msgid "Failed to re-import EBICS transactions."
 msgstr "Reimporteren van EBICS-transacties mislukt."
 
-#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:381
+#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:397
+#, python-brace-format
 msgid "Failed to reconcile {0}"
 msgstr "Afstemmen van {0} mislukt"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.py:99
+#: banking/ebics/doctype/ebics_user/ebics_user.py:95
+msgid "Failed to register EBICS User."
+msgstr "Registreren van de EBICS-gebruiker is mislukt."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.py:107
 msgid "Failed to remove EBICS user registration."
 msgstr "Verwijderen van EBICS-gebruikersregistratie mislukt."
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/details_tab.js:49
+#, python-brace-format
 msgid "Failed to update {0}"
 msgstr "Bijwerken van {0} mislukt"
 
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.js:78
+#, python-brace-format
 msgid "Failed: {0}"
 msgstr "Mislukt: {0}"
 
@@ -686,11 +747,12 @@ msgstr "Inkoopfacturen en declaraties ophalen die op of vóór deze datum verval
 msgid "Fetch Purchase Invoices with this Mode of Payment in their Payment Schedule. If empty, fetch those without a Mode of Payment. Expense Claims are always fetched."
 msgstr "Inkoopfacturen ophalen met deze betaalwijze in hun betalingsschema. Indien leeg, worden facturen zonder betaalwijze opgehaald. Onkostendeclaraties worden altijd opgehaald."
 
-#: banking/public/js/bank_reconciliation_beta/panel_manager.js:207
+#: banking/public/js/bank_reconciliation_beta/panel_manager.js:230
 msgid "Fetching Bank Transactions"
 msgstr "Banktransacties ophalen"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/utils.py:85
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/utils.py:86
+#, python-brace-format
 msgid "Field {} does not exist in {}. Please check the configuration in Banking Settings."
 msgstr "Veld {} bestaat niet in {}. Controleer de configuratie in Banking-instellingen."
 
@@ -700,18 +762,28 @@ msgid "Filter Required"
 msgstr "Filter vereist"
 
 #. Label of a Password field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:81
 msgid "Fintech License Key"
 msgstr "Fintech-licentiesleutel"
 
 #. Label of a Data field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:88
 msgid "Fintech Licensee Name"
 msgstr "Fintech-licentiehouder"
 
 #: banking/utils.py:62
 msgid "For non-German IBANs, a Bank must be provided."
 msgstr "Voor niet-Duitse IBANs moet een bank worden opgegeven."
+
+#: banking/ebics/utils.py:305
+#, python-brace-format
+msgid "Found {0} Bank Accounts for IBAN {1}, but the statement has no currency."
+msgstr "{0} bankrekeningen gevonden voor IBAN {1}, maar het afschrift bevat geen valuta."
+
+#: banking/ebics/utils.py:315
+#, python-brace-format
+msgid "Found {0} Bank Accounts for IBAN {1}. Using {2}."
+msgstr "{0} bankrekeningen gevonden voor IBAN {1}. {2} wordt gebruikt."
 
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.js:87
 msgid "Get Bank Transactions"
@@ -723,84 +795,95 @@ msgid "Get Payables"
 msgstr "Crediteuren ophalen"
 
 #. Option for the 'Protocol Version' (Select) field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:155
 msgid "H004"
 msgstr "H004"
 
 #. Option for the 'Protocol Version' (Select) field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:155
 msgid "H005"
 msgstr "H005"
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/details_tab.js:205
-#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:496
+#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:512
 msgid "Hidden field for alignment"
 msgstr "Verborgen veld voor uitlijning"
+
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:240
+msgid "Host ID"
+msgstr "Host-ID"
 
 #: banking/custom/employee.py:15
 msgid "IBAN Warning: Not used in SEPA Payment Orders"
 msgstr "IBAN-waarschuwing: Niet gebruikt in SEPA-betalingsopdrachten"
 
 #: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.py:170
+#, python-brace-format
 msgid "IBAN {0} is invalid."
 msgstr "IBAN {0} is ongeldig."
 
+#. Label of a Check field in DocType 'EBICS User'
+#: banking/ebics/doctype/ebics_user/ebics_user.json:170
+msgid "INI Sent"
+msgstr "INI verzonden"
+
 #. Description of the 'Intraday Sync' (Check) field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:134
 msgid "If enabled, <code>camt.052</code> transactions are downloaded four times a day. Otherwise <code>camt.053</code> transactions are downloaded once a day."
 msgstr "Indien ingeschakeld worden <code>camt.052</code>-transacties vier keer per dag gedownload. Anders worden <code>camt.053</code>-transacties één keer per dag gedownload."
 
 #. Description of the 'Download Batch Transactions' (Check) field in DocType
 #. 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:160
 msgid "If enabled, <code>camt.054</code> files are downloaded and merged with <code>camt.052</code> or <code>camt.053</code> files."
 msgstr "Indien ingeschakeld worden <code>camt.054</code>-bestanden gedownload en samengevoegd met <code>camt.052</code>- of <code>camt.053</code>-bestanden."
 
 #. Description of the 'Split Batch Transactions' (Check) field in DocType
 #. 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:141
 msgid "If enabled, a separate <b>Bank Transaction</b> will be created for each sub-transaction in a batch."
 msgstr "Indien ingeschakeld wordt voor elke subtransactie in een batch een aparte <b>Banktransactie</b> aangemaakt."
 
 #. Description of the 'Priority' (Int) field in DocType 'Bank Reconciliation
 #. Rule'
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.json
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.json:87
 msgid "If multiple rules match a <b>Bank Transaction</b>, only the one with the highest priority is executed."
 msgstr "Als meerdere regels overeenkomen met een <b>banktransactie</b>, wordt alleen die met de hoogste prioriteit uitgevoerd."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:228
+#: banking/ebics/doctype/ebics_user/ebics_user.js:254
 msgid "If no <a href='/app/bank-transaction' target='_blank'>Bank Transactions</a> are created, please check the <a href='/app/error-log' target='_blank'>Error Logs</a>. If there are no errors, the bank likely did not provide any (new) bank statements for this period."
 msgstr "Als er geen <a href='/app/bank-transaction' target='_blank'>Banktransacties</a> zijn aangemaakt, controleer dan de <a href='/app/error-log' target='_blank'>Foutlogboeken</a>. Als er geen fouten zijn, heeft de bank waarschijnlijk geen (nieuwe) bankafschriften voor deze periode verstrekt."
 
 #. Label of a Date field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:137
 msgid "Ignore Payables Before"
 msgstr "Crediteuren negeren vóór"
 
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.js:108
+#, python-brace-format
 msgid "In {0} {1} the field {2} is not set."
 msgstr "In {0} {1} is het veld {2} niet ingesteld."
 
 #: banking/ebics/doctype/ebics_user/ebics_user.js:16
-#: banking/ebics/doctype/ebics_user/ebics_user.js:64
+#: banking/ebics/doctype/ebics_user/ebics_user.js:75
 msgid "Initialize"
 msgstr "Initialiseren"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:63
+#: banking/ebics/doctype/ebics_user/ebics_user.js:74
 msgid "Initialize EBICS User"
 msgstr "EBICS-gebruiker initialiseren"
 
 #. Label of a Check field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:94
 msgid "Initialized"
 msgstr "Geïnitialiseerd"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:59
+#: banking/ebics/doctype/ebics_user/ebics_user.js:69
 msgid "Initializing..."
 msgstr "Initialiseren..."
 
 #. Label of a Check field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:137
 msgid "Intraday Sync"
 msgstr "Intradagsynchronisatie"
 
@@ -821,10 +904,6 @@ msgstr "Ongeldige gegevens beschikbaar voor downloaden."
 msgid "Invalid data for re-import."
 msgstr "Ongeldige gegevens voor reimporteren."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.py:45
-msgid "Invalid filter"
-msgstr "Ongeldig filter"
-
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.py:48
 msgid "Invalid filter: only Bank Transaction fields are supported"
 msgstr "Ongeldig filter: alleen velden van banktransacties worden ondersteund"
@@ -835,7 +914,7 @@ msgstr "Ongeldig filter: alleen velden van banktransacties worden ondersteund"
 msgid "Invalid filters"
 msgstr "Ongeldige filters"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:408
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:538
 msgid "Invalid manual reconcile amounts payload."
 msgstr "Ongeldige payload voor handmatige afstembedragen."
 
@@ -843,25 +922,26 @@ msgstr "Ongeldige payload voor handmatige afstembedragen."
 msgid "Invalid rule order"
 msgstr "Ongeldige regelvolgorde"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:91
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:96
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:92
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:97
 msgid "Invalid sort order."
 msgstr "Ongeldige sorteervolgorde."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:471
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:601
 msgid "Invalid source currency for manual reconciliation."
 msgstr "Ongeldige bronvaluta voor handmatige afstemming."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:478
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:608
 msgid "Invalid target currency for manual reconciliation."
 msgstr "Ongeldige doelvaluta voor handmatige afstemming."
 
-#: banking/ebics/utils.py:269
+#: banking/ebics/utils.py:271
+#, python-brace-format
 msgid "It seems like the EBICS User lacks permissions for order type '{0}'. The permitted types are: {1}."
 msgstr "Het lijkt erop dat de EBICS-gebruiker geen toestemmingen heeft voor ordertype '{0}'. De toegestane typen zijn: {1}."
 
 #. Label of a Code field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:115
 msgid "Keyring"
 msgstr "Porte-clés"
 
@@ -869,23 +949,28 @@ msgstr "Porte-clés"
 msgid "Klarna Kosma Integration"
 msgstr "Klarna Kosma-integratie"
 
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:99
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:102
 msgid "Last Renewed On"
 msgstr "Laatst vernieuwd op"
 
-#: banking/ebics/utils.py:670
+#: banking/ebics/doctype/ebics_user/ebics_user.js:342
+msgid "Leave empty to use the stored passphrase."
+msgstr "Laat leeg om de opgeslagen wachtwoordzin te gebruiken."
+
+#: banking/ebics/utils.py:702
+#, python-brace-format
 msgid "License key not found. Please activate the checkbox 'Enable EBICS' in the {0} and ensure that your subscription is active."
 msgstr "Licentiesleutel niet gevonden. Activeer het selectievakje 'EBICS inschakelen' in de {0} en zorg ervoor dat uw abonnement actief is."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:40
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:43
 msgid "Manual currency conversion is only available for single-voucher reconciliation."
 msgstr "Handmatige valutaomrekening is alleen beschikbaar voor afstemming van één document."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:43
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:46
 msgid "Manual currency conversion is only supported for a single voucher at a time."
 msgstr "Handmatige valutaomrekening wordt alleen ondersteund voor één document tegelijk."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:430
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:560
 msgid "Manual reconcile amounts must be greater than zero."
 msgstr "Handmatige afstembedragen moeten groter zijn dan nul."
 
@@ -895,28 +980,31 @@ msgstr "Document koppelen"
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/reconcile_conversion_dialog.js:165
 #: banking/public/js/bank_reconciliation_beta/actions_panel/reconcile_conversion_dialog.js:197
+#, python-brace-format
 msgid "Max {0}"
 msgstr "Max {0}"
 
 #: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.py:185
+#, python-brace-format
 msgid "Mode of Payment {0} does not book to the account of Bank Account {1}."
 msgstr "Betaalwijze {0} boekt niet op de rekening van bankrekening {1}."
 
 #. Label of a Check field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:87
 msgid "Needs Certificate"
 msgstr "Certificaat vereist"
 
 #. Option for the 'Status' (Select) field in DocType 'EBICS Request'
-#: banking/ebics/doctype/ebics_request/ebics_request.json
+#: banking/ebics/doctype/ebics_request/ebics_request.json:46
 msgid "No Data Available"
 msgstr "Geen gegevens beschikbaar"
 
 #: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.py:401
+#, python-brace-format
 msgid "No IBAN for {0} {1}."
 msgstr "Geen IBAN voor {0} {1}."
 
-#: banking/public/js/bank_reconciliation_beta/panel_manager.js:254
+#: banking/public/js/bank_reconciliation_beta/panel_manager.js:277
 msgid "No Transactions found for the current filters."
 msgstr "Geen transacties gevonden voor de huidige filters."
 
@@ -936,7 +1024,7 @@ msgstr "Geen wisselkoers gevonden — voer handmatig in"
 msgid "No filterable field values are set on this Bank Transaction."
 msgstr "Er zijn geen filterbare veldwaarden ingesteld op deze banktransactie."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:610
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:611
 msgid "No matches occurred via Auto Reconciliation"
 msgstr "Geen overeenkomsten gevonden via automatische afstemming"
 
@@ -953,31 +1041,34 @@ msgstr "Geen regels om op te slaan."
 msgid "No unreconciled Bank Transactions match this rule."
 msgstr "Geen niet-afgestemde banktransacties komen overeen met deze regel."
 
-#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:470
+#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:486
 msgid "Not available"
 msgstr "Niet beschikbaar"
 
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.py:378
+#, python-brace-format
 msgid "Not permitted to update {0}."
 msgstr "Niet toegestaan om {0} bij te werken."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:48
+#: banking/ebics/doctype/ebics_user/ebics_user.js:58
 msgid "Note: When you lose these passwords, you will have to go through the initialization process with your bank again."
 msgstr "Let op: Als u deze wachtwoorden kwijtraakt, moet u het initialisatieproces met uw bank opnieuw doorlopen."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:441
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:571
 msgid "Nothing to reconcile: source amount is fully capped by the bank transaction."
 msgstr "Niets om af te stemmen: bronbedrag wordt volledig begrensd door de banktransactie."
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/reconcile_conversion_dialog.js:178
+#, python-brace-format
 msgid "On {0}"
 msgstr "Op {0}"
 
-#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:469
+#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:485
+#, python-brace-format
 msgid "Only from {0}"
 msgstr "Alleen van {0}"
 
-#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:442
+#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:458
 msgid "Only matching amounts"
 msgstr "Alleen overeenkomende bedragen"
 
@@ -985,13 +1076,13 @@ msgstr "Alleen overeenkomende bedragen"
 msgid "Only submitted, approved and unpaid Expense Claims without an existing SEPA Payment Order can be used. Rejected, paid or already linked claims were ignored."
 msgstr "Alleen geboekte, goedgekeurde en onbetaalde onkostennota's zonder bestaande SEPA-betalingsopdracht kunnen worden gebruikt. Afgewezen, betaalde of al gekoppelde nota's zijn genegeerd."
 
-#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:454
+#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:470
 msgid "Only unpaid vouchers"
 msgstr "Alleen onbetaalde documenten"
 
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:34
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:108
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:116
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:37
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:111
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:119
 msgid "Open Billing Portal"
 msgstr "Facturatieportaal openen"
 
@@ -1004,12 +1095,13 @@ msgstr "Overeenkomsten openen"
 msgid "Over Allocation"
 msgstr "Overboeking"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:680
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:810
 msgid "Overallocated Returns"
 msgstr "Overgeboekte retouren"
 
 #. Label of a Data field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:65
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:241
 msgid "Partner ID"
 msgstr "Partner-ID"
 
@@ -1022,37 +1114,46 @@ msgid "Party IBAN"
 msgstr "Partij IBAN"
 
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.py:192
+#, python-brace-format
 msgid "Party type {0} cannot be booked against the {1} account {2}."
 msgstr "Partijtype {0} kan niet geboekt worden tegen de {1}-rekening {2}."
 
 #. Label of a Password field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.js:22
-#: banking/ebics/doctype/ebics_user/ebics_user.js:137
-#: banking/ebics/doctype/ebics_user/ebics_user.js:172
-#: banking/ebics/doctype/ebics_user/ebics_user.js:260
-#: banking/ebics/doctype/ebics_user/ebics_user.json
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:283
+#: banking/ebics/doctype/ebics_user/ebics_user.js:30
+#: banking/ebics/doctype/ebics_user/ebics_user.js:148
+#: banking/ebics/doctype/ebics_user/ebics_user.js:198
+#: banking/ebics/doctype/ebics_user/ebics_user.js:286
+#: banking/ebics/doctype/ebics_user/ebics_user.js:338
+#: banking/ebics/doctype/ebics_user/ebics_user.json:123
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:282
 msgid "Passphrase"
 msgstr "Wachtwoord"
 
+#: banking/ebics/doctype/ebics_user/ebics_user.py:353
+msgid "Passphrase Required"
+msgstr "Wachtwoordzin vereist"
+
 #: banking/overrides/voucher_reconciliation.py:117
 #: banking/overrides/voucher_reconciliation.py:132
+#, python-brace-format
 msgid "Payment Entry bank account {0} does not match Bank Transaction account {1}."
 msgstr "Bankrekening {0} van de betalingsboeking komt niet overeen met banktransactierekening {1}."
 
 #: banking/overrides/voucher_reconciliation.py:126
+#, python-brace-format
 msgid "Payment Entry of type {0} cannot reconcile a deposit Bank Transaction."
 msgstr "Een betalingsboeking van type {0} kan geen stortingsbanktransactie afstemmen."
 
 #: banking/overrides/voucher_reconciliation.py:111
+#, python-brace-format
 msgid "Payment Entry of type {0} cannot reconcile a withdrawal Bank Transaction."
 msgstr "Een betalingsboeking van type {0} kan geen opnamebanktransactie afstemmen."
 
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:302
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:301
 msgid "Payment Order has been sent to bank."
 msgstr "Betalingsopdracht is naar de bank verzonden."
 
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:308
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:307
 msgid "Payment Order has not been sent to bank."
 msgstr "Betalingsopdracht is niet naar de bank verzonden."
 
@@ -1060,19 +1161,23 @@ msgstr "Betalingsopdracht is niet naar de bank verzonden."
 msgid "Payment amounts have changed. Are you sure you want to submit without updating them first?"
 msgstr "Betalingsbedragen zijn gewijzigd. Weet u zeker dat u wilt indienen zonder ze eerst bij te werken?"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.py:291
+#: banking/ebics/doctype/ebics_user/ebics_user.py:443
+#, python-brace-format
 msgid "Please activate the checkbox 'Enable EBICS' in the {0}."
 msgstr "Activeer het selectievakje 'EBICS inschakelen' in de {0}."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.py:284
+#: banking/ebics/doctype/ebics_user/ebics_user.py:436
+#, python-brace-format
 msgid "Please activate the checkbox 'Enabled' in the {0}."
 msgstr "Activeer het selectievakje 'Ingeschakeld' in de {0}."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.py:120
+#: banking/ebics/doctype/ebics_user/ebics_user.py:154
+#, python-brace-format
 msgid "Please add EBICS Host ID and URL to bank {0}"
 msgstr "Voeg EBICS Host-ID en URL toe aan bank {0}"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.py:111
+#: banking/ebics/doctype/ebics_user/ebics_user.py:145
+#, python-brace-format
 msgid "Please add a two-letter country code to country {0}"
 msgstr "Voeg een tweeletterige landcode toe aan land {0}"
 
@@ -1080,7 +1185,11 @@ msgstr "Voeg een tweeletterige landcode toe aan land {0}"
 msgid "Please add at least one rule to the list"
 msgstr "Voeg ten minste één regel toe aan de lijst"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:87
+#: banking/ebics/doctype/ebics_user/ebics_user.py:362
+msgid "Please check the passphrases and try again."
+msgstr "Controleer de wachtwoordzinnen en probeer het opnieuw."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.js:98
 msgid "Please confirm that the following keys are identical to the ones mentioned on your bank's letter:"
 msgstr "Bevestig dat de volgende sleutels identiek zijn aan de sleutels op de brief van uw bank:"
 
@@ -1100,7 +1209,7 @@ msgstr "Definieer ten minste één filter."
 
 #. Description of the 'section_break_qjlc' (Section Break) field in DocType
 #. 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:58
 msgid "Please enter the values provided by your bank."
 msgstr "Voer de waarden in die door uw bank zijn verstrekt."
 
@@ -1116,11 +1225,11 @@ msgstr "Selecteer eerst een bankrekening."
 msgid "Please select a Bank Account to start reconciling."
 msgstr "Selecteer een bankrekening om te beginnen met afstemmen."
 
-#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:301
+#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:317
 msgid "Please select at least one voucher to reconcile"
 msgstr "Selecteer minimaal één document om af te stemmen"
 
-#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:312
+#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:328
 msgid "Please select vouchers of the same type to reconcile"
 msgstr "Selecteer documenten van hetzelfde type om af te stemmen"
 
@@ -1135,6 +1244,7 @@ msgid "Please set the 'Bank Account' filter"
 msgstr "Stel het filter 'Bankrekening' in"
 
 #: banking/overrides/bank_transaction.py:254
+#, python-brace-format
 msgid "Please specify a <i>Bank Fee Account</i> for {0}."
 msgstr "Geef een <i>bankkostenrekening</i> op voor {0}."
 
@@ -1143,25 +1253,25 @@ msgid "Please submit the Bank Reconciliation Rule before reapplying it."
 msgstr "Boek de bankafstemmingsregel voordat u deze opnieuw toepast."
 
 #. Label of a Password field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:47
 msgid "Portal API Token"
 msgstr "Portaal API-token"
 
 #. Option for the 'Batch Booking' (Select) field in DocType 'SEPA Payment
 #. Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:108
 msgid "Process as batch"
 msgstr "Als batch verwerken"
 
 #. Option for the 'Batch Booking' (Select) field in DocType 'SEPA Payment
 #. Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:108
 msgid "Process individually"
 msgstr "Individueel verwerken"
 
 #. Label of a Select field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.js:126
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.js:137
+#: banking/ebics/doctype/ebics_user/ebics_user.json:154
 msgid "Protocol Version"
 msgstr "Protocolversie"
 
@@ -1177,7 +1287,7 @@ msgstr "Herimport geannuleerd."
 msgid "Re-importing EBICS transactions ..."
 msgstr "Reimporteren van EBICS-transacties ..."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:74
+#: banking/ebics/doctype/ebics_user/ebics_user.js:85
 msgid "Re-verify Bank Keys"
 msgstr "Banksleutels opnieuw verifiëren"
 
@@ -1195,25 +1305,25 @@ msgstr "Opnieuw toepassen op niet-afgestemde"
 msgid "Reapplying rule..."
 msgstr "Regel opnieuw toepassen..."
 
-#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:377
+#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:393
 msgid "Reconciling ..."
 msgstr "Afstemmen ..."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:233
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:324
 msgid "Reconciling multiple multi-currency invoices at once is not supported. Please reconcile one invoice at a time."
 msgstr "Afstemmen van meerdere multivalutafacturen tegelijk wordt niet ondersteund. Stem één factuur tegelijk af."
 
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:38
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:41
 msgid "Redirecting to Customer Portal ..."
 msgstr "Doorverwijzen naar klantportaal ..."
 
 #. Label of a Table field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:106
 msgid "Reference Fields"
 msgstr "Referentievelden"
 
 #. Label of a Data field in DocType 'SEPA Payment'
-#: banking/ebics/doctype/sepa_payment/sepa_payment.json
+#: banking/ebics/doctype/sepa_payment/sepa_payment.json:105
 msgid "Reference Row Name"
 msgstr "Referentierownaam"
 
@@ -1228,7 +1338,7 @@ msgid "Reorder by Priority"
 msgstr "Herschikken op prioriteit"
 
 #. Label of a Select field in DocType 'EBICS Request'
-#: banking/ebics/doctype/ebics_request/ebics_request.json
+#: banking/ebics/doctype/ebics_request/ebics_request.json:33
 msgid "Requested By"
 msgstr "Gevraagd door"
 
@@ -1240,27 +1350,38 @@ msgstr "Gereserveerd document"
 msgid "Reserved Voucher Type"
 msgstr "Gereserveerd documenttype"
 
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.py:267
+#: banking/ebics/doctype/ebics_user/ebics_user.js:184
+msgid "Reset Keys"
+msgstr "Sleutels resetten"
+
+#: banking/ebics/doctype/ebics_user/ebics_user.js:392
+msgid "Resetting keys..."
+msgstr "Sleutels worden gereset..."
+
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.py:268
+#, python-brace-format
 msgid "Row {0}: BIC {1} does not belong to IBAN {2}. Please correct or remove the BIC."
 msgstr "Rij {0}: BIC {1} hoort niet bij IBAN {2}. Corrigeer of verwijder de BIC."
 
 #: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.py:200
+#, python-brace-format
 msgid "Row {0}: Currency {1} does not match bank account currency {2}."
 msgstr "Rij {0}: Valuta {1} komt niet overeen met bankrekeningvaluta {2}."
 
 #: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.py:174
 #: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.py:271
+#, python-brace-format
 msgid "Row {0}: IBAN {1} is invalid."
 msgstr "Rij {0}: IBAN {1} is ongeldig."
 
 #. Option for the 'Transmission Type' (Select) field in DocType 'SEPA Payment
 #. Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:135
 msgid "SENT_VIA_EBICS"
 msgstr "VIA_EBICS_GESENDET"
 
 #. Name of a DocType
-#: banking/ebics/doctype/sepa_payment/sepa_payment.json
+#: banking/ebics/doctype/sepa_payment/sepa_payment.json:116
 msgid "SEPA Payment"
 msgstr "SEPA-betaling"
 
@@ -1270,8 +1391,8 @@ msgstr "SEPA-betaling"
 #: banking/custom/expense_claim_list.js:32
 #: banking/custom/purchase_invoice.js:38
 #: banking/custom/purchase_invoice_list.js:7
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:161
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:131
 msgid "SEPA Payment Order"
 msgstr "SEPA-betalingsopdracht"
 
@@ -1280,12 +1401,12 @@ msgid "SEPA Payment Order Status"
 msgstr "SEPA-betalingsopdrachtstatus"
 
 #. Label of a Link in the ALYF Banking Workspace
-#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json
+#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json:37
 msgid "SEPA Payment Orders"
 msgstr "SEPA-betalingsopdrachten"
 
 #. Option for the 'Charges' (Select) field in DocType 'SEPA Payment'
-#: banking/ebics/doctype/sepa_payment/sepa_payment.json
+#: banking/ebics/doctype/sepa_payment/sepa_payment.json:77
 msgid "SHAR"
 msgstr "Gedeeld"
 
@@ -1294,7 +1415,7 @@ msgid "Save order"
 msgstr "Volgorde opslaan"
 
 #. Label of a Select field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:150
 msgid "Scheme"
 msgstr "Schema"
 
@@ -1319,11 +1440,11 @@ msgstr "Stel eerst een bankrekening in."
 msgid "Set a Bank Account to see match counts."
 msgstr "Stel een bankrekening in om het aantal overeenkomsten te zien."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:24
+#: banking/ebics/doctype/ebics_user/ebics_user.js:33
 msgid "Set a new password for downloading bank statements from your bank."
 msgstr "Stel een nieuw wachtwoord in voor het downloaden van bankafschriften van uw bank."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:41
+#: banking/ebics/doctype/ebics_user/ebics_user.js:51
 msgid "Set a new password for uploading transactions to your bank."
 msgstr "Stel een nieuw wachtwoord in voor het uploaden van transacties naar uw bank."
 
@@ -1331,16 +1452,18 @@ msgstr "Stel een nieuw wachtwoord in voor het uploaden van transacties naar uw b
 msgid "Show Protocol Versions"
 msgstr "Toon protocolversies"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:39
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:276
+#: banking/ebics/doctype/ebics_user/ebics_user.js:48
+#: banking/ebics/doctype/ebics_user/ebics_user.js:347
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.js:275
 msgid "Signature Passphrase"
 msgstr "Handtekeningwachtwoord"
 
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:46
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:49
 msgid "Signup for Banking"
 msgstr "Aanmelden voor Banking"
 
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.js:77
+#, python-brace-format
 msgid "Skipped: {0}"
 msgstr "Overgeslagen: {0}"
 
@@ -1348,7 +1471,7 @@ msgstr "Overgeslagen: {0}"
 msgid "Something went wrong. Please retry in a while."
 msgstr "Er is iets misgegaan. Probeer het over een tijdje opnieuw."
 
-#: banking/public/js/bank_reconciliation_beta/panel_manager.js:484
+#: banking/public/js/bank_reconciliation_beta/panel_manager.js:507
 msgid "Sort By"
 msgstr "Sorteren op"
 
@@ -1357,6 +1480,7 @@ msgid "Sortable is not available. Please open the dialog from the Bank Reconcili
 msgstr "Sortable is niet beschikbaar. Open de dialoog vanuit de bankafstemmingsregellijst en probeer het opnieuw."
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/reconcile_conversion_dialog.js:160
+#, python-brace-format
 msgid "Source Amount ({0})"
 msgstr "Bronbedrag ({0})"
 
@@ -1365,15 +1489,15 @@ msgid "Source amount, exchange rate, and target amount must be greater than zero
 msgstr "Bronbedrag, wisselkoers en doelbedrag moeten groter zijn dan nul."
 
 #. Label of a Check field in DocType 'EBICS User'
-#: banking/ebics/doctype/ebics_user/ebics_user.json
+#: banking/ebics/doctype/ebics_user/ebics_user.json:144
 msgid "Split Batch Transactions"
 msgstr "Batchtransacties splitsen"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:30
+#: banking/ebics/doctype/ebics_user/ebics_user.js:39
 msgid "Store Passphrase"
 msgstr "Wachtwoord opslaan"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:33
+#: banking/ebics/doctype/ebics_user/ebics_user.js:42
 msgid "Store the passphrase in the ERPNext database to enable automated, regular download of bank statements."
 msgstr "Sla het wachtwoord op in de ERPNext-database om geautomatiseerde, regelmatige download van bankafschriften in te schakelen."
 
@@ -1381,11 +1505,11 @@ msgstr "Sla het wachtwoord op in de ERPNext-database om geautomatiseerde, regelm
 msgid "Submitted Bank Transactions matching this rule:"
 msgstr "Geboekte banktransacties die overeenkomen met deze regel:"
 
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:81
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:84
 msgid "Subscriber"
 msgstr "Abonnee"
 
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:78
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:81
 msgid "Subscription Details"
 msgstr "Abonnementsgegevens"
 
@@ -1405,52 +1529,108 @@ msgstr "Leveranciersbankrekening is aangemaakt."
 msgid "Supplier Bank Account was not created."
 msgstr "Leveranciersbankrekening is niet aangemaakt."
 
+#: banking/ebics/doctype/ebics_user/ebics_user.js:175
+#: banking/ebics/doctype/ebics_user/ebics_user.js:378
+msgid "Suspend Access"
+msgstr "Toegang blokkeren"
+
+#: banking/ebics/doctype/ebics_user/ebics_user.js:377
+msgid "Suspend EBICS Access"
+msgstr "EBICS-toegang blokkeren"
+
+#: banking/ebics/doctype/ebics_user/ebics_user.js:361
+msgid "Suspending access..."
+msgstr "Toegang wordt geblokkeerd..."
+
 #. Label of a Link field in DocType 'Bank Reconciliation Rule'
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.json
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.json:38
 msgid "Target Account"
 msgstr "Doelrekening"
 
 #: banking/public/js/bank_reconciliation_beta/actions_panel/reconcile_conversion_dialog.js:190
+#, python-brace-format
 msgid "Target Amount ({0})"
 msgstr "Doelbedrag ({0})"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:447
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:577
 msgid "Target amount is not valid for the selected voucher."
 msgstr "Doelbedrag is niet geldig voor het geselecteerde document."
 
 #: banking/overrides/bank_transaction.py:139
+#, python-brace-format
 msgid "The Bank Transaction is over-allocated by {0} at row {1}."
 msgstr "De banktransactie is overgeboekt met {0} op rij {1}."
 
-#: banking/custom/employee.py:12
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:258
+#, python-brace-format
+msgid "The EBICS User {0} can belong to another site of your subscription, for example your production site. If you remove this registration, that site can no longer download bank transactions with this EBICS User. Do you want to remove it?"
+msgstr "De EBICS-gebruiker {0} kan bij een andere site van uw abonnement horen, bijvoorbeeld uw productiesite. Als u deze registratie verwijdert, kan die site met deze EBICS-gebruiker geen banktransacties meer downloaden. Wilt u deze verwijderen?"
+
+#: banking/custom/employee.py:13
 msgid "The IBAN in this form will not be used in SEPA Payment Orders because a Bank Account is already linked to this Employee."
 msgstr "De IBAN in dit formulier wordt niet gebruikt in SEPA-betalingsopdrachten omdat er al een bankrekening aan deze medewerker is gekoppeld."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:681
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:811
 msgid "The allocated amount cannot be negative. Please adjust the selected return vouchers."
 msgstr "Het toegewezen bedrag kan niet negatief zijn. Pas de geselecteerde retourdocumenten aan."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:435
+#: banking/ebics/doctype/ebics_user/ebics_user.js:411
+#: banking/ebics/doctype/ebics_user/ebics_user.py:277
+msgid "The bank already received the old keys, so it may reject the new ones. In that case, ask your bank to reset the user."
+msgstr "De bank heeft de oude sleutels al ontvangen en kan de nieuwe daarom weigeren. Vraag uw bank in dat geval om de gebruiker te resetten."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.py:471
+msgid "The bank could not verify the keys of this EBICS User. The keys in this system may not match the keys at the bank. Please contact your bank."
+msgstr "De bank kon de sleutels van deze EBICS-gebruiker niet verifiëren. Mogelijk komen de sleutels in dit systeem niet overeen met de sleutels bij de bank. Neem contact op met uw bank."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.py:162
+#, python-brace-format
+msgid "The bank did not answer. Please check the EBICS URL and EBICS Host ID of bank {0}."
+msgstr "De bank heeft niet geantwoord. Controleer de EBICS-URL en de EBICS-host-ID van bank {0}."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.py:459
+msgid "The bank does not accept this EBICS User in its current state. Please check the Partner ID and the User ID. If both are correct, ask your bank about the state of this user. For example, the bank may already have keys from an earlier initialization."
+msgstr "De bank accepteert deze EBICS-gebruiker niet in de huidige status. Controleer de partner-ID en de gebruikers-ID. Als beide juist zijn, vraag uw bank dan naar de status van deze gebruiker. De bank kan bijvoorbeeld al sleutels van een eerdere initialisatie hebben."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.py:465
+msgid "The bank does not accept this order in the current state of the EBICS User. If you sent the INI letter recently, please wait until your bank has processed it. Otherwise, ask your bank about the state of this user."
+msgstr "De bank accepteert deze opdracht niet in de huidige status van de EBICS-gebruiker. Als u de INI-brief onlangs hebt verzonden, wacht dan tot uw bank deze heeft verwerkt. Vraag anders uw bank naar de status van deze gebruiker."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.py:468
+#, python-brace-format
+msgid "The bank does not know this EBICS Host ID. Please check the EBICS Host ID of bank {0}."
+msgstr "De bank kent deze EBICS-host-ID niet. Controleer de EBICS-host-ID van bank {0}."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.py:462
+msgid "The bank does not know this EBICS User. Please check the Partner ID and the User ID."
+msgstr "De bank kent deze EBICS-gebruiker niet. Controleer de partner-ID en de gebruikers-ID."
+
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:566
 msgid "The bank transaction has been modified since the dialog was loaded. Please refresh and try again."
 msgstr "De banktransactie is geüpdatet sinds het moment dat de dialoog is geladen. Ververs en probeer het opnieuw."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:386
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:388
+#, python-brace-format
 msgid "The currency of the second account ({0} : {1}) must be the same as of the bank account ({2} : {3})"
 msgstr "De valuta van de tweede rekening ({0} : {1}) moet hetzelfde zijn als die van de bankrekening ({2} : {3})"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:122
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:126
+#, python-brace-format
 msgid "The currency of the second account ({0}) must be the same as of the bank account ({1})"
 msgstr "De valuta van de tweede rekening ({0}) moet hetzelfde zijn als die van de bankrekening ({1})"
 
 #: banking/overrides/bank_transaction.py:220
+#, python-brace-format
 msgid "The field {0} cannot be greater than {1}. Please verify the input data."
 msgstr "Het veld {0} mag niet groter zijn dan {1}. Controleer de invoergegevens."
 
 #: banking/overrides/bank_transaction.py:213
+#, python-brace-format
 msgid "The field {0} is negative. Please verify the input data."
 msgstr "Het veld {0} is negatief. Controleer de invoergegevens."
 
 #: banking/overrides/bank_transaction.py:198
+#, python-brace-format
 msgid "The field {0} is required. Please verify the input data."
 msgstr "Het veld {0} is verplicht. Controleer de invoergegevens."
 
@@ -1458,27 +1638,58 @@ msgstr "Het veld {0} is verplicht. Controleer de invoergegevens."
 msgid "The first row is handled first when several rules match. Drag to change the order (priority)."
 msgstr "De eerste rij wordt eerst verwerkt wanneer meerdere regels overeenkomen. Sleep om de volgorde (prioriteit) te wijzigen."
 
+#: banking/ebics/doctype/ebics_user/ebics_user.js:395
+msgid "The keys have been reset."
+msgstr "De sleutels zijn gereset."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.py:130
+#, python-brace-format
+msgid "The license server responded with status code {0}."
+msgstr "De licentieserver heeft geantwoord met statuscode {0}."
+
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.py:371
 msgid "The order must include every rule for this bank account. Reload the dialog and try again."
 msgstr "De volgorde moet elke regel voor deze bankrekening bevatten. Laad de dialoog opnieuw en probeer het opnieuw."
 
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.py:237
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.py:238
 msgid "The scheduler is inactive. Please activate it to continue auto-syncing bank transactions."
 msgstr "De scheduler is inactief. Activeer deze om automatische synchronisatie van banktransacties voort te zetten."
 
-#: banking/klarna_kosma_integration/exception_handler.py:76
+#: banking/klarna_kosma_integration/exception_handler.py:77
 msgid "The server has errored. Please retry in some time."
 msgstr "De server heeft een fout. Probeer het later opnieuw."
 
-#: banking/overrides/voucher_reconciliation.py:77
+#: banking/ebics/doctype/ebics_user/ebics_user.py:352
+msgid "The stored passphrase is missing or unreadable. Please enter the passphrase."
+msgstr "De opgeslagen wachtwoordzin ontbreekt of is onleesbaar. Voer de wachtwoordzin in."
+
+#: banking/overrides/voucher_reconciliation.py:78
+#, python-brace-format
 msgid "The voucher does not affect bank account {0} in the expected direction, or the amount is zero."
 msgstr "Het document beïnvloedt bankrekening {0} niet in de verwachte richting, of het bedrag is nul."
 
 #. Description of the 'Voucher Matching Defaults' (Table MultiSelect) field in
 #. DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:115
 msgid "These DocTypes are pre-enabled in the 'Match Voucher' tab."
 msgstr "Deze documenttypen zijn standaard ingeschakeld in de tab 'Beleidsmatching'."
+
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:234
+msgid "These EBICS registrations count towards the EBICS User limit of your subscription, but no EBICS User on this site matches them."
+msgstr "Deze EBICS-registraties tellen mee voor de limiet van EBICS-gebruikers van uw abonnement, maar geen enkele EBICS-gebruiker op deze site komt ermee overeen."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.js:405
+#: banking/ebics/doctype/ebics_user/ebics_user.py:273
+msgid "This EBICS User already has keys from an earlier try. Please enter the same passphrases as in that try. If you forgot them, use 'Reset Keys' to delete the keys and initialize again."
+msgstr "Deze EBICS-gebruiker heeft al sleutels van een eerdere poging. Voer dezelfde wachtwoordzinnen in als bij die poging. Als u ze bent vergeten, gebruik dan 'Sleutels resetten' om de sleutels te verwijderen en opnieuw te initialiseren."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.js:332
+msgid "This asks your bank to suspend the access of this EBICS User (order type SPR) and deletes the keys in this system. You cannot undo this. To use EBICS again, you have to initialize this user with new keys and send a new INI letter to your bank. Your bank may have to reset the user first."
+msgstr "Hiermee wordt uw bank gevraagd de toegang van deze EBICS-gebruiker te blokkeren (opdrachttype SPR) en worden de sleutels in dit systeem verwijderd. U kunt dit niet ongedaan maken. Om EBICS weer te gebruiken, moet u deze gebruiker met nieuwe sleutels initialiseren en een nieuwe INI-brief naar uw bank sturen. Mogelijk moet uw bank de gebruiker eerst resetten."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.js:383
+msgid "This deletes the keys of this EBICS User in this system. It does not tell your bank. You cannot undo this. Use it only if your bank does not accept the keys anymore. If the keys still work, use 'Suspend Access' instead. To use EBICS again, you have to initialize this user with new keys and send a new INI letter to your bank. Your bank may have to reset the user first."
+msgstr "Hiermee worden de sleutels van deze EBICS-gebruiker in dit systeem verwijderd. Uw bank wordt hierover niet geïnformeerd. U kunt dit niet ongedaan maken. Gebruik dit alleen als uw bank de sleutels niet meer accepteert. Als de sleutels nog werken, gebruik dan in plaats daarvan 'Toegang blokkeren'. Om EBICS weer te gebruiken, moet u deze gebruiker met nieuwe sleutels initialiseren en een nieuwe INI-brief naar uw bank sturen. Mogelijk moet uw bank de gebruiker eerst resetten."
 
 #: banking/custom/bank_transaction.js:21
 msgid "This transaction has an <i>Included Fee</i> but no <i>Deposit</i> or <i>Withdrawal</i>. Automatic bank fee reconciliation was skipped; please review manually."
@@ -1496,21 +1707,22 @@ msgstr "Te alloceren"
 msgid "To Allocate after reconcile"
 msgstr "Te alloceren na afstemming"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.py:140
+#: banking/ebics/doctype/ebics_user/ebics_user.py:180
 msgid "To use protocol version H005, please activate the checkbox 'Needs Certificates'."
 msgstr "Om protocolversie H005 te gebruiken, activeer het selectievakje 'Vereist certificaten'."
 
 #. Label of a Datetime field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:143
 msgid "Transmission Datetime"
 msgstr "Transmissiedatum"
 
 #. Label of a Select field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:134
 msgid "Transmission Type"
 msgstr "Transmissietype"
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:566
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py:696
+#, python-brace-format
 msgid "Unable to determine exchange rate for {0} against {1}."
 msgstr "Kan wisselkoers voor {0} ten opzichte van {1} niet bepalen."
 
@@ -1518,7 +1730,7 @@ msgstr "Kan wisselkoers voor {0} ten opzichte van {1} niet bepalen."
 msgid "Unable to prepare conversion details for reconciliation."
 msgstr "Kan conversiedetails voor afstemming niet voorbereiden."
 
-#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:343
+#: banking/public/js/bank_reconciliation_beta/actions_panel/match_tab.js:359
 msgid "Unable to prepare reconciliation details."
 msgstr "Kan afstemmingsdetails niet voorbereiden."
 
@@ -1526,19 +1738,27 @@ msgstr "Kan afstemmingsdetails niet voorbereiden."
 msgid "Unable to resolve batch transaction: camt.054 not available. Please try again later."
 msgstr "Kan batchtransactie niet oplossen: camt.054 niet beschikbaar. Probeer het later opnieuw."
 
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:28
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:199
+msgid "Unmatched EBICS Registrations"
+msgstr "Niet-gekoppelde EBICS-registraties"
+
 #: banking/overrides/bank_transaction.py:183
 msgid "Unsupported Bank Transaction with included fee"
 msgstr "Niet-ondersteunde banktransactie met inbegrepen kosten"
 
 #: banking/overrides/voucher_reconciliation.py:138
+#, python-brace-format
 msgid "Unsupported Payment Entry type {0}."
 msgstr "Niet-ondersteund type betalingsboeking {0}."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:726
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:727
+#, python-brace-format
 msgid "Unsupported voucher type for manual reconciliation: {0}"
 msgstr "Niet-ondersteund documenttype voor handmatige afstemming: {0}"
 
 #: banking/overrides/voucher_reconciliation.py:73
+#, python-brace-format
 msgid "Unsupported voucher type {0}."
 msgstr "Niet-ondersteund documenttype {0}."
 
@@ -1571,7 +1791,7 @@ msgstr "MT940-bestand uploaden"
 msgid "Upload XML (CAMT.053) file"
 msgstr "XML (CAMT.053)-bestand uploaden"
 
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:90
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.js:93
 msgid "Usage"
 msgstr "Gebruik"
 
@@ -1579,11 +1799,12 @@ msgstr "Gebruik"
 msgid "Use"
 msgstr "Gebruiken"
 
-#: banking/ebics/doctype/ebics_user/ebics_user.py:83
-msgid "User ID not available."
-msgstr "Gebruikers-ID niet beschikbaar."
+#. Description of the 'Organization Name' (Data) field in DocType 'EBICS User'
+#: banking/ebics/doctype/ebics_user/ebics_user.json:43
+msgid "Used as the organization name in the user certificates."
+msgstr "Wordt gebruikt als organisatienaam in de gebruikerscertificaten."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:75
+#: banking/ebics/doctype/ebics_user/ebics_user.js:86
 msgid "Verify Bank Keys"
 msgstr "Banksleutels verifiëren"
 
@@ -1592,90 +1813,121 @@ msgid "View EBICS Users"
 msgstr "EBICS-gebruikers bekijken"
 
 #. Name of a DocType
-#: banking/klarna_kosma_integration/doctype/voucher_matching_default/voucher_matching_default.json
+#: banking/klarna_kosma_integration/doctype/voucher_matching_default/voucher_matching_default.json:26
 msgid "Voucher Matching Default"
 msgstr "Document koppeling standaard"
 
 #. Label of a Table MultiSelect field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:118
 msgid "Voucher Matching Defaults"
 msgstr "Document koppeling standaarden"
 
 #: banking/overrides/voucher_reconciliation.py:84
+#, python-brace-format
 msgid "Voucher amount {0} exceeds the unallocated amount {1} of Bank Transaction {2}."
 msgstr "Documentbedrag {0} overschrijdt het niet-toegewezen bedrag {1} van banktransactie {2}."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:243
+#: banking/ebics/doctype/ebics_user/ebics_user.js:269
 msgid "We'll try to download all transactions of completed days in the selected period, using <code>camt.053</code>."
 msgstr "We proberen alle transacties van voltooide dagen in de geselecteerde periode te downloaden met <code>camt.053</code>."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.js:235
+#: banking/ebics/doctype/ebics_user/ebics_user.js:261
 msgid "We'll try to download new transactions from today, using <code>camt.052</code>."
 msgstr "We proberen nieuwe transacties van vandaag te downloaden met <code>camt.052</code>."
 
 #. Description of the 'Enable Automatic Journal Entries for Bank Fees' (Check)
 #. field in DocType 'Banking Settings'
-#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json
+#: banking/klarna_kosma_integration/doctype/banking_settings/banking_settings.json:123
 msgid "When enabled, included bank fees are handled automatically for <b>Bank Transactions</b>: withdrawals create a fee <b>Journal Entry</b> on submit, and deposits include the fee during reconciliation. Please specify the <i>Bank Fee Account</i> in your <a href=\"/app/bank-account?is_company_account=1\" rel=\"noopener noreferrer\"><b>Bank Account</b></a>."
 msgstr "Indien ingeschakeld, worden inbegrepen bankkosten automatisch verwerkt voor <b>Banktransacties</b>: opnames maken bij het indienen een <b>Journaalpost</b> voor de kosten aan, en stortingen nemen de kosten mee tijdens de afstemming. Geef de <i>Bankkostenrekening</i> op in uw <a href=\"/app/bank-account?is_company_account=1\" rel=\"noopener noreferrer\"><b>Bankrekening</b></a>."
+
+#: banking/ebics/doctype/ebics_user/ebics_user.py:280
+#: banking/ebics/doctype/ebics_user/ebics_user.py:362
+msgid "Wrong Passphrase"
+msgstr "Onjuiste wachtwoordzin"
+
+#: banking/custom/bank.py:29
+#, python-brace-format
+msgid "You cannot change the EBICS Host ID of bank {0}, because EBICS User {1} is initialized."
+msgstr "U kunt de EBICS-host-ID van bank {0} niet wijzigen, omdat EBICS-gebruiker {1} is geïnitialiseerd."
+
+#: banking/custom/bank.py:36
+#, python-brace-format
+msgid "You cannot remove the EBICS Host ID of bank {0}, because EBICS User {1} uses it."
+msgstr "U kunt de EBICS-host-ID van bank {0} niet verwijderen, omdat EBICS-gebruiker {1} deze gebruikt."
 
 #: banking/public/js/rule_creation_dialog.bundle.js:64
 msgid "You do not have permission to create a Bank Reconciliation Rule."
 msgstr "U heeft geen toestemming om een bankafstemmingsregel aan te maken."
 
-#: banking/ebics/doctype/ebics_user/ebics_user.py:130
+#: banking/ebics/doctype/ebics_user/ebics_user.py:170
+#, python-brace-format
 msgid "You selected protocol version {0}, but the bank {1} only supports {2}."
 msgstr "U heeft protocolversie {0} geselecteerd, maar bank {1} ondersteunt alleen {2}."
 
+#: banking/ebics/doctype/ebics_user/ebics_user.py:384
+msgid "discarded the EBICS keys in this system without telling the bank"
+msgstr "heeft de EBICS-sleutels in dit systeem verwijderd zonder de bank te informeren"
+
 #. Option for the 'Scheme' (Select) field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:151
 msgid "pain.001.001.03"
 msgstr "pain.001.001.03"
 
 #. Option for the 'Scheme' (Select) field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:151
 msgid "pain.001.001.03.ch.02"
 msgstr "pain.001.001.03.ch.02"
 
 #. Option for the 'Scheme' (Select) field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:151
 msgid "pain.001.001.09"
 msgstr "pain.001.001.09"
 
 #. Option for the 'Scheme' (Select) field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:151
 msgid "pain.001.001.09.ch.03"
 msgstr "pain.001.001.09.ch.03"
 
 #. Option for the 'Scheme' (Select) field in DocType 'SEPA Payment Order'
-#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json
+#: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.json:151
 msgid "pain.001.003.03"
 msgstr "pain.001.003.03"
 
+#: banking/ebics/doctype/ebics_user/ebics_user.py:372
+msgid "suspended the EBICS access at the bank (SPR)"
+msgstr "heeft de EBICS-toegang bij de bank geblokkeerd (SPR)"
+
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.js:357
 #: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.js:391
+#, python-brace-format
 msgid "to import bank transactions for {0}."
 msgstr "om banktransacties voor {0} te importeren."
 
 #: banking/ebics/doctype/sepa_payment_order/sepa_payment_order.py:144
+#, python-brace-format
 msgid "{0} document(s) you have no permission to read."
 msgstr "{0} document(en) waarvoor u geen leesrechten heeft."
 
 #: banking/public/js/bank_reconciliation_rule_stats.bundle.js:189
+#, python-brace-format
 msgid "{0} in the last 30 days, {1} in the last 12 months (365 days)."
 msgstr "{0} in de afgelopen 30 dagen, {1} in de afgelopen 12 maanden (365 dagen)."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.py:183
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_rule/bank_reconciliation_rule.py:184
+#, python-brace-format
 msgid "{0} is a {1} account, so the automatic Journal Entry needs a party. Please add a {2} filter to restrict this rule to transactions with a party."
 msgstr "{0} is een {1}-rekening, daarom heeft de automatische dagboekboeking een partij nodig. Voeg een {2}-filter toe om deze regel te beperken tot banktransacties met een partij."
 
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:613
-#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:622
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:614
+#: banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py:623
+#, python-brace-format
 msgid "{0} {1} {2}"
 msgstr "{0} {1} {2}"
 
 #. Count format of shortcut in the ALYF Banking Workspace
-#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json
+#: banking/klarna_kosma_integration/workspace/alyf_banking/alyf_banking.json:109
+#, python-brace-format
 msgid "{} Unreconciled"
 msgstr "{} Niet afgestemd"
 

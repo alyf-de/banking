@@ -2310,7 +2310,8 @@ class TestBankReconciliationToolBeta(AccountsTestMixin, FrappeTestCase):
 		"""
 		SI: 101.46 + 18 % tax = 119.72 with 2 % early payment discount of 2.39
 		BT: deposit of 112.33 with an included fee of 5, before the discount date
-		The rounded income and tax loss (2.03 + 0.37) must not exceed the discount of 2.39.
+		The rounded income and tax loss (2.03 + 0.37) exceed the discount of 2.39 by a cent.
+		ERPNext 15.128.0+ books this difference on the round off account, so the total stays 2.39.
 		"""
 		frappe.db.set_single_value("Banking Settings", "enable_automatic_journal_entries_for_bank_fees", 1)
 		frappe.db.set_single_value("Accounts Settings", "book_tax_discount_loss", 1)
@@ -2339,6 +2340,9 @@ class TestBankReconciliationToolBeta(AccountsTestMixin, FrappeTestCase):
 			accounts["Write Off - _TC"].debit_in_account_currency
 			+ accounts["_Test Account Service Tax - _TC"].debit_in_account_currency
 		)
+		# ERPNext before 15.128.0 books no round off row. We correct the first deduction row instead.
+		if "Round Off - _TC" in accounts:
+			discount += accounts["Round Off - _TC"].debit_in_account_currency
 		self.assertAlmostEqual(discount, 2.39)
 
 	def test_included_fee_deposit_with_early_payment_discount_rounded_to_zero(self):
