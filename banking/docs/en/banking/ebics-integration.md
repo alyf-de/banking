@@ -206,7 +206,7 @@ After you deleted the keys, _Initialized_ and _Bank Keys Activated_ are not acti
 2. Click "Initialize" and enter new passphrases, as in [Create a new EBICS User](#create-a-new-ebics-user).
 3. Sign the new INI letter and send it to your bank, as in [EBICS Initialization Letter](#ebics-initialization-letter).
 4. After the bank confirmed the keys, verify the bank keys, as in [Verify Bank Keys](#verify-bank-keys).
-5. Click "Download Bank Statements" to get the days that are missing.
+5. Click "Download Bank Statements" to get the days that are missing. Set _From Date_ to the first missing day. The default is today, which only downloads the transactions of today.
 
 ## Migrate from Klarna Kosma
 
