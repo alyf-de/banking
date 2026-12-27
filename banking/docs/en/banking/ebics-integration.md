@@ -132,6 +132,80 @@ If you have _Intraday Sync_ (camt.052) enabled for your account, intraday transa
 
 > Swiss EBICS setups use order types Z52/Z53/Z54 instead of C52/C53/C54. This is handled automatically.
 
+## Replace the keys of an EBICS User
+
+Sometimes you must replace the keys of an **EBICS User**. For example, your bank revoked the keys, or a person who must not have the keys got a copy of them. In this case, delete the old keys and initialize the **EBICS User** again.
+
+You do not have to delete the **EBICS User** for this. The system blocks the deletion of an **EBICS User** that has **EBICS Request** records.
+
+There are three ways to delete the old keys. Choose the way by the state of the keys at your bank:
+
+State of the keys | Way
+------------------|----
+The bank still accepts the keys | "Suspend Access"
+The bank does not accept the keys anymore | "Reset Keys"
+The bank does not accept the keys anymore, and the **EBICS User** has no "Reset Keys" button | **System Console**
+
+Each way deletes the keys, the stored _Passphrase_ and the attached INI letter from your ERPNext instance. You cannot undo this.
+
+### Suspend Access
+
+Use "Suspend Access" if the keys still work, but nobody must use them anymore. Your ERPNext instance asks the bank to suspend the access of the EBICS user (order type SPR). After that, the bank rejects all orders that use the old keys.
+
+1. Open the **EBICS User**.
+2. Click "Actions" > "Suspend Access".
+3. Enter the _Signature Passphrase_. If you did not store the _Passphrase_, enter it too.
+4. Click "Suspend Access".
+
+If the bank rejects the order, your ERPNext instance keeps the keys. A rejected order does not show that the bank stopped accepting the keys. Ask your bank to suspend the access of the EBICS user. Use "Reset Keys" only after the bank confirmed that it does not accept the keys anymore.
+
+### Reset Keys
+
+Use "Reset Keys" if the bank does not accept the keys anymore. For example, the bank revoked the keys or reset the EBICS user. "Reset Keys" does not contact the bank. It only deletes the keys in your ERPNext instance.
+
+> [!WARNING]
+> Do not use "Reset Keys" if the keys still work. The bank continues to accept the old keys from any person who has a copy of them. Use "Suspend Access" instead.
+
+1. Open the **EBICS User**.
+2. Click "Actions" > "Reset Keys".
+3. Read the warning and click "Yes".
+
+### System Console
+
+Use the **System Console** only if the **EBICS User** has no "Reset Keys" button. This is the case in older versions of the app. The **System Console** does the same as "Reset Keys", so the same warning applies.
+
+You need the following:
+
+- Version 15.43.0 or later, or version 16.9.0 or later, of the app.
+- The role "System Manager".
+- Server scripts enabled on your server (`server_script_enabled`).
+
+1. Open the **EBICS User** and copy its ID from the end of the URL.
+2. Open the **System Console**.
+3. Set _Type_ to "Python".
+4. Enter this code in _Console_. Replace `EBICS-USER-ID` with the ID that you copied.
+
+    ```python
+    frappe.get_doc("EBICS User", "EBICS-USER-ID").reset_initialization()
+    ```
+
+5. Activate _Commit_. Without _Commit_, the system does not save the change.
+6. Click "Execute".
+7. Make sure that _Output_ shows no error.
+8. Reload the **EBICS User** and make sure that _Initialized_ is not active.
+
+If server scripts are not enabled, an administrator of the server can run the same code in `bench --site [sitename] console`. Then `frappe.db.commit()` saves the change.
+
+### Initialize the EBICS User again
+
+After you deleted the keys, _Initialized_ and _Bank Keys Activated_ are not active. Your ERPNext instance does not download bank statements for this **EBICS User** until you complete these steps:
+
+1. Ask your bank if it must reset the EBICS user before it accepts new keys.
+2. Click "Initialize" and enter new passphrases, as in [Create a new EBICS User](#create-a-new-ebics-user).
+3. Sign the new INI letter and send it to your bank, as in [EBICS Initialization Letter](#ebics-initialization-letter).
+4. After the bank confirmed the keys, verify the bank keys, as in [Verify Bank Keys](#verify-bank-keys).
+5. Click "Download Bank Statements" to get the days that are missing.
+
 ## Migrate from Klarna Kosma
 
 If you are switching from our previous banking provider (Klarna Kosma) to EBICS, please take special care to ensure that the dates don't overlap. Both services use different transaction IDs. If you re-download date ranges via EBICS that have already been downloaded via Kosma, we cannot avoid duplicates.

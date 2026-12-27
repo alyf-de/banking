@@ -16,7 +16,12 @@ from pypdf import PdfWriter
 from requests import Response
 
 from banking.connectors.admin_request import AdminRequest
-from banking.ebics.doctype.ebics_user.ebics_user import download_bank_keys, initialize, suspend_access
+from banking.ebics.doctype.ebics_user.ebics_user import (
+	download_bank_keys,
+	initialize,
+	reset_keys,
+	suspend_access,
+)
 from banking.ebics.utils import register_fintech
 
 EBICS_USER_MODULE = "banking.ebics.doctype.ebics_user.ebics_user"
@@ -342,6 +347,7 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 			):
 				initialize(self.user.name, "other secret", "other secret", store_passphrase=0)
 
+			self.assertIn("Reset Keys", str(context.exception))
 			self.assertEqual("reset the user" in str(context.exception), bool(ini_sent))
 
 	def test_second_initialization_at_the_same_time_fails(self):
@@ -442,6 +448,50 @@ class TestInitializeEBICSUser(IntegrationTestCase):
 		self.user.reload()
 		self.assertTrue(self.user.initialized)
 		self.assertTrue(self.user.bank_keys_activated)
+		self.assertEqual(self.user.keyring, KEYRING)
+
+	def test_reset_keys_discards_keys_without_the_bank(self):
+		self.set_up_active_user()
+		self.user.attach_ini_letter(make_pdf())
+
+		self.call(reset_keys)
+
+		# The bank does not accept the keys anymore, so it would reject every order.
+		self.assertEqual(self.manager.mock_calls, [])
+		self.user.reload()
+		self.assertFalse(self.user.initialized)
+		self.assertFalse(self.user.ini_sent)
+		self.assertFalse(self.user.bank_keys_activated)
+		self.assertFalse(self.user.keyring)
+		self.assertIsNone(self.user.get_password("passphrase", raise_exception=False))
+		self.assertFalse(
+			frappe.db.exists(
+				"File", {"attached_to_doctype": "EBICS User", "attached_to_name": self.user.name}
+			)
+		)
+		self.assertTrue(
+			frappe.db.exists(
+				"Comment",
+				{
+					"reference_doctype": "EBICS User",
+					"reference_name": self.user.name,
+					"content": ("like", "%without telling the bank%"),
+				},
+			)
+		)
+
+		self.initialize()
+		self.manager.create_user_keys.assert_called_once()
+		self.manager.send_signature_key.assert_called_once()
+
+	def test_reset_keys_during_an_initialization_fails(self):
+		self.set_up_active_user()
+
+		with filelock(f"initialize_ebics_user_{self.user.name}", timeout=0):
+			self.assertRaises(LockTimeoutError, self.call, reset_keys)
+
+		self.user.reload()
+		self.assertTrue(self.user.initialized)
 		self.assertEqual(self.user.keyring, KEYRING)
 
 	def test_known_ebics_error_explains_what_to_check(self):
