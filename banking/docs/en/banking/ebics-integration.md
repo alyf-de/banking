@@ -157,6 +157,8 @@ Use "Suspend Access" if the keys still work, but nobody must use them anymore. Y
 3. Enter the _Signature Passphrase_. If you did not store the _Passphrase_, enter it too.
 4. Click "Suspend Access".
 
+The button is only available if _Initialized_ and _Bank Keys Activated_ are active. For example, a change of the protocol version deactivates _Bank Keys Activated_, but the bank can still accept the old keys. If the button is not available, ask your bank to suspend the access of the EBICS user. Use "Reset Keys" only after the bank confirmed that it does not accept the keys anymore.
+
 If the bank rejects the order, your ERPNext instance keeps the keys. A rejected order does not show that the bank stopped accepting the keys. Ask your bank to suspend the access of the EBICS user. Use "Reset Keys" only after the bank confirmed that it does not accept the keys anymore.
 
 ### Reset Keys
