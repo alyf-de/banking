@@ -176,7 +176,10 @@ frappe.ui.form.on("EBICS User", {
 				() => suspend_access(frm),
 				__("Actions"),
 			);
+		}
 
+		// Keys exist after a failed initialization and before the bank keys are verified, too.
+		if (frm.doc.keyring) {
 			frm.add_custom_button(
 				__("Reset Keys"),
 				() => reset_keys(frm),
