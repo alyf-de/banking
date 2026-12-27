@@ -23,7 +23,7 @@ To enable this feature, the banking app adds a field _Employee Bank Account_ to 
 
 # [Mint](https://github.com/The-Commit-Company/mint)
 
-Mint features a dedicated UI for bank reconciliation. It has some features we're lacking (e.g. an "undo" button) and lacks some features we have (e.g. matching voucher number and bank transaction purpose). All **Bank Transactions** synced via EBICS or imported manually (CAMT, MT940) can just as well be reconciled via mint.
+Mint features a dedicated UI for bank reconciliation. It has some features we're lacking (e.g. an "undo" button) and lacks some features we have (e.g. matching voucher number and bank transaction purpose). All **Bank Transactions** synced via EBICS or imported manually (CAMT, MT940, PayPal CSV) can just as well be reconciled via mint.
 
 # [HRMS](https://github.com/frappe/hrms)
 
