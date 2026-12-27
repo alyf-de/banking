@@ -373,6 +373,16 @@ def suspend_access(ebics_user: str, signature_passphrase: str, passphrase: str |
 
 
 @frappe.whitelist(methods=["POST"])
+def reset_keys(ebics_user: str):
+	"""Discard the local keys without telling the bank. For keys that the bank does not accept anymore."""
+	user = frappe.get_doc("EBICS User", ebics_user)
+	user.check_permission("write")
+
+	user.reset_initialization()
+	user.add_comment("Info", _("discarded the EBICS keys in this system without telling the bank"))
+
+
+@frappe.whitelist(methods=["POST"])
 def download_bank_statements(
 	ebics_user: str,
 	from_date: str | None = None,

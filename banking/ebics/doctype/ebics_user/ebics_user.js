@@ -176,6 +176,12 @@ frappe.ui.form.on("EBICS User", {
 				() => suspend_access(frm),
 				__("Actions"),
 			);
+
+			frm.add_custom_button(
+				__("Reset Keys"),
+				() => reset_keys(frm),
+				__("Actions"),
+			);
 		}
 	},
 });
@@ -368,6 +374,28 @@ function suspend_access(frm) {
 		__("Suspend EBICS Access"),
 		__("Suspend Access"),
 	);
+}
+
+function reset_keys(frm) {
+	const warning = __(
+		"This deletes the keys of this EBICS User in this system. It does not tell your bank. You cannot undo this. Use it only if your bank does not accept the keys anymore. If the keys still work, use 'Suspend Access' instead. To use EBICS again, you have to initialize this user with new keys and send a new INI letter to your bank. Your bank may have to reset the user first.",
+	);
+
+	frappe.confirm(`<p class="text-danger">${warning}</p>`, () => {
+		frappe.call({
+			method: "banking.ebics.doctype.ebics_user.ebics_user.reset_keys",
+			args: { ebics_user: frm.doc.name },
+			freeze: true,
+			freeze_message: __("Resetting keys..."),
+			callback: () => {
+				frappe.show_alert({
+					message: __("The keys have been reset."),
+					indicator: "green",
+				});
+				frm.reload_doc();
+			},
+		});
+	});
 }
 
 function get_existing_keys_info(frm) {
