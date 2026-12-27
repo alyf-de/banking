@@ -183,7 +183,7 @@ frappe.ui.form.on("EBICS User", {
 			frm.add_custom_button(
 				__("Reset Keys"),
 				() => reset_keys(frm),
-				__("Actions"),
+				__("Actions")
 			);
 		}
 	},
@@ -381,7 +381,7 @@ function suspend_access(frm) {
 
 function reset_keys(frm) {
 	const warning = __(
-		"This deletes the keys of this EBICS User in this system. It does not tell your bank. You cannot undo this. Use it only if your bank does not accept the keys anymore. If the keys still work, use 'Suspend Access' instead. To use EBICS again, you have to initialize this user with new keys and send a new INI letter to your bank. Your bank may have to reset the user first.",
+		"This deletes the keys of this EBICS User in this system. It does not tell your bank. You cannot undo this. Use it only if your bank does not accept the keys anymore. If the keys still work, use 'Suspend Access' instead. To use EBICS again, you have to initialize this user with new keys and send a new INI letter to your bank. Your bank may have to reset the user first."
 	);
 
 	frappe.confirm(`<p class="text-danger">${warning}</p>`, () => {
@@ -403,11 +403,7 @@ function reset_keys(frm) {
 
 function get_existing_keys_info(frm) {
 	let info = __(
-<<<<<<< HEAD
-		"This EBICS User already has keys from an earlier try. Please enter the same passphrases as in that try. If you forgot them, delete this EBICS User and create a new one."
-=======
-		"This EBICS User already has keys from an earlier try. Please enter the same passphrases as in that try. If you forgot them, use 'Reset Keys' to delete the keys and initialize again.",
->>>>>>> d1e895b (feat(EBICS User): reset keys without contacting the bank (#517))
+		"This EBICS User already has keys from an earlier try. Please enter the same passphrases as in that try. If you forgot them, use 'Reset Keys' to delete the keys and initialize again."
 	);
 	if (frm.doc.ini_sent) {
 		info +=
