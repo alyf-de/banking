@@ -2336,13 +2336,13 @@ class TestBankReconciliationToolBeta(AccountsTestMixin, FrappeTestCase):
 
 		je = frappe.get_doc("Journal Entry", bt.payment_entries[0].payment_entry)
 		accounts = {row.account: row for row in je.accounts}
-		# ERPNext before 15.128.0 books no round off row. We correct the first deduction row instead.
-		discount_accounts = ("Write Off - _TC", "_Test Account Service Tax - _TC", "Round Off - _TC")
-		discount = sum(
-			accounts[account].debit_in_account_currency - accounts[account].credit_in_account_currency
-			for account in discount_accounts
-			if account in accounts
+		discount = (
+			accounts["Write Off - _TC"].debit_in_account_currency
+			+ accounts["_Test Account Service Tax - _TC"].debit_in_account_currency
 		)
+		# ERPNext before 15.128.0 books no round off row. We correct the first deduction row instead.
+		if "Round Off - _TC" in accounts:
+			discount += accounts["Round Off - _TC"].debit_in_account_currency
 		self.assertAlmostEqual(discount, 2.39)
 
 	def test_included_fee_deposit_with_early_payment_discount_rounded_to_zero(self):
